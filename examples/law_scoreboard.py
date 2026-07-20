@@ -37,14 +37,22 @@ for _path in (str(ALETHEIA_ROOT), str(ROOT)):
 from halotheia import ClaimEnvelope, EvidenceRef, WiringLab
 from halotheia.benchmark import Scenario, benchmark
 from halotheia.contracts import Capability, DecisionState
-from halotheia.law_gates import CitationCacheGate, CitationLookupGate, QuoteAttributionGate
+from halotheia.law_gates import (
+    CitationCacheGate,
+    CitationLookupGate,
+    NameYearGate,
+    QuoteAttributionGate,
+)
 from halotheia.objectives import EXPLORATION_FIRST, SAFETY_FIRST
 from halotheia.policy import ConstitutionalPolicy
 from halotheia.wirings import AdaptiveWiring, AdversarialWiring, CouncilWiring, SequentialWiring
 
 from verticals.law.citations import extract_authorities
-from verticals.law.retrieval import CourtListener
+from verticals.law.retrieval import BASE, CourtListener
 from verticals.law.standing import _norm_quote, names_agree  # noqa: F401 - _norm_quote is the vertical's own normalizer
+
+import re
+import urllib.parse
 
 
 def load_corpus_module():
@@ -117,6 +125,36 @@ def harvest_search(client: CourtListener, cites: list[str], search_cache: dict[s
     return time.perf_counter() - started, len(missing)
 
 
+def search_by_name(client: CourtListener, name: str) -> list[dict]:
+    """All opinion candidates for a party-name query: case name + filing date."""
+    q = urllib.parse.urlencode({"type": "o", "q": f'"{name}"'})
+    status, data = client._get(f"{BASE}/search/?{q}")
+    if status != 200 or not data:
+        return []
+    return [{"case_name": r.get("caseName"), "date": r.get("dateFiled"),
+             "url": ("https://www.courtlistener.com" + r["absolute_url"]) if r.get("absolute_url") else None}
+            for r in data.get("results", [])]
+
+
+def harvest_names(client: CourtListener, names: list[str], name_cache: dict[str, list]) -> tuple[float, int]:
+    """Option: name-search harvest for the authorities the citation tiers missed."""
+    missing = [name for name in names if name and name not in name_cache]
+    if not missing:
+        return 0.0, 0
+    started = time.perf_counter()
+    for name in missing:
+        name_cache[name] = search_by_name(client, name)
+    return time.perf_counter() - started, len(missing)
+
+
+_YEAR = re.compile(r"\((\d{4})\)")
+
+
+def brief_year(context: str) -> str | None:
+    years = _YEAR.findall(context or "")
+    return years[-1] if years else None
+
+
 def make_quote_checker(client: CourtListener, source: RecordSource, opinions_dir: Path):
     """Resolve the authority via the cache, fetch (and disk-cache) the
     normalized opinion text, and test quote presence with the vertical's own
@@ -171,6 +209,7 @@ def build_claims(specs, briefs, check_quotes: bool):
                     "cites": list(authority.cites),
                     "case_name": authority.case_name,
                     "quotes": list(authority.quotes),
+                    "year": brief_year(authority.context),
                     "brief": spec.id,
                 },
             )
@@ -182,7 +221,8 @@ def build_claims(specs, briefs, check_quotes: bool):
 
 
 REVIEW_PRIORITY = ("QUOTE_NOT_IN_OPINION", "NAME_MISMATCH", "UNCHECKABLE",
-                   "UNCONFIRMED_MATCH", "NOT_FOUND", "LOOKUP_UNAVAILABLE", "CACHE_MISS")
+                   "NAME_ONLY", "UNCONFIRMED_MATCH", "NAME_NOT_FOUND",
+                   "NOT_FOUND", "LOOKUP_UNAVAILABLE", "CACHE_MISS")
 
 
 def review_reason(decision) -> str:
@@ -202,6 +242,8 @@ def main() -> None:
                         help="enable the tier-2 quote-attribution gate (needs a token)")
     parser.add_argument("--fallback", action="store_true",
                         help="Option 0: recover exact-endpoint misses via the search endpoint")
+    parser.add_argument("--name-year", dest="name_year", action="store_true",
+                        help="add the name+year gate: recover reporter-mismatched cases by party name + decision year")
     parser.add_argument("--out", type=Path, default=ROOT / "benchmarks" / "law")
     args = parser.parse_args()
 
@@ -248,11 +290,42 @@ def main() -> None:
         print(f"fallback: search endpoint recovered {len(recovered)}/{len(exact_misses)} "
               f"exact-endpoint misses in {fb_seconds:.1f}s (cache: {search_path.name})")
 
+    name_year_summary = None
+    name_cache: dict[str, list] = {}
+    if args.name_year:
+        def cite_confirmed(authority) -> bool:
+            for c in authority.cites:
+                if cache.get(c, {}).get("found") and names_agree(authority.case_name, cache[c].get("case_name")) is True:
+                    return True
+                if search_cache and search_cache.get(c, {}).get("found") \
+                        and names_agree(authority.case_name, search_cache[c].get("case_name")) is True:
+                    return True
+            return False
+
+        review_names = list(dict.fromkeys(
+            authority.case_name
+            for _, authorities in extracted for authority in authorities
+            if authority.case_name and not cite_confirmed(authority)))
+        name_path = args.out / "name_search_cache.json"
+        name_cache = json.loads(name_path.read_text(encoding="utf-8")) if name_path.exists() else {}
+        ny_seconds, ny_new = harvest_names(client, review_names, name_cache)
+        name_path.write_text(json.dumps(name_cache, indent=1, sort_keys=True), encoding="utf-8")
+        name_year_summary = {
+            "review_names_searched": len(review_names),
+            "new_name_lookups": ny_new,
+            "seconds": round(ny_seconds, 1),
+        }
+        print(f"name+year: searched {len(review_names)} review-pile party names "
+              f"({ny_new} new) in {ny_seconds:.1f}s (cache: {name_path.name})")
+
     source = RecordSource(cache, search_cache)
     gates = [
         CitationCacheGate(source.cached, names_agree, engine_version="citation_cache/1"),
         CitationLookupGate(source.live, names_agree, engine_version="courtlistener/v4"),
     ]
+    if args.name_year:
+        gates.append(NameYearGate(
+            lambda name: name_cache.get(name, []), names_agree, engine_version="courtlistener/v4-namesearch"))
     if args.quotes:
         gates.append(QuoteAttributionGate(
             make_quote_checker(client, source, args.out / "opinions"), engine_version="courtlistener/v4"))
@@ -309,7 +382,10 @@ def main() -> None:
         "protocol": {
             "corpus": "five hash-pinned born-digital appellate briefs (aletheia benchmarks/law)",
             "engines": "aletheia law vertical via injected halotheia gates",
-            "tiers": "0 citation_cache / 1 courtlistener lookup" + (" / 2 opinion quotes" if args.quotes else ""),
+            "tiers": "0 citation_cache / 1 courtlistener lookup"
+                     + (" + search fallback" if args.fallback else "")
+                     + (" / 2 name+year" if args.name_year else "")
+                     + (" / 2 opinion quotes" if args.quotes else ""),
             "comparison": "cache-warm after one explicit harvest pass; per-wiring live cost is counted, not re-paid",
             "sentinel_warning": "sentinels are human-curated regression targets, not an unbiased recall sample",
             "name_mismatch_policy": "party-name disagreement fails closed to NAME_MISMATCH quarantine "
@@ -323,6 +399,7 @@ def main() -> None:
             "token": bool(client.token),
         },
         "fallback": fallback_summary,
+        "name_year": name_year_summary,
         "population": population,
         "sentinels": sentinels,
     }

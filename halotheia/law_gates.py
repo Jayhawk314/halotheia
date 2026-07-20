@@ -40,6 +40,7 @@ Record = Mapping[str, Any]
 Resolver = Callable[[str], Record | None]
 NamesAgree = Callable[[str | None, str | None], bool | None]
 QuoteChecker = Callable[[ClaimEnvelope, str], tuple[bool | None, str]]
+NameSearch = Callable[[str], Sequence[Record]]
 
 _CANDIDATE_KEYS = ("case_name", "url", "cluster_id", "court", "date")
 
@@ -263,3 +264,69 @@ class QuoteAttributionGate:
                 duration_ms=duration,
             )
         ]
+
+
+class NameYearGate:
+    """Grounding by party-name search confirmed with the decision year.
+
+    Recovers cases the citation endpoints miss because the brief cites one
+    reporter and the database indexes another (``573 U.S. 169`` vs the stored
+    ``134 S. Ct. 2259``; live diagnosis 2026-07-20 — the case is present, the
+    parallel citation is not in the lookup index). Party name alone is unsafe
+    (it once matched 'Miller v. United Airlines' to 'Dickey v. United States'),
+    so confirmation requires BOTH party agreement AND the brief's decision year
+    matching a candidate's filing date. Name agreement without a year match is
+    review signal (NAME_ONLY), never acceptance.
+
+    ``search_by_name(name)`` returns candidate records: ``case_name`` and a
+    ``date`` (ISO filing date). ``claim.context`` supplies ``case_name`` and
+    ``year`` (four-digit string).
+    """
+
+    name = "name_year"
+    capabilities = frozenset({Capability.GROUNDING})
+    role = GateRole.CHECKER
+    cost_tier = 2
+
+    def __init__(self, search_by_name: NameSearch, names_agree: NamesAgree, engine_version: str = "unknown") -> None:
+        self._search = search_by_name
+        self._names_agree = names_agree
+        self.engine_version = engine_version
+
+    def _receipt(self, claim, status, stance, verdict, confidence, witness, duration):
+        return EngineReceipt.create(
+            claim=claim,
+            engine=self.name,
+            engine_version=self.engine_version,
+            capability=Capability.GROUNDING,
+            role=self.role,
+            status=status,
+            stance=stance,
+            native_verdict=verdict,
+            confidence=confidence,
+            witness=witness,
+            duration_ms=duration,
+        )
+
+    def evaluate(self, claim: ClaimEnvelope) -> Sequence[EngineReceipt]:
+        started = time.perf_counter()
+        name = claim.context.get("case_name")
+        year = claim.context.get("year")
+        elapsed = lambda: (time.perf_counter() - started) * 1000
+        if not name:
+            return [self._receipt(claim, ReceiptStatus.SKIPPED, Stance.UNRESOLVED, "NO_NAME", 0.0, None, elapsed())]
+        matches = [
+            candidate for candidate in self._search(name)
+            if self._names_agree(name, candidate.get("case_name")) is True
+        ]
+        if not matches:
+            return [self._receipt(claim, ReceiptStatus.RAN, Stance.UNRESOLVED, "NAME_NOT_FOUND", 0.15, None, elapsed())]
+        if year:
+            confirmed = next((c for c in matches if (c.get("date") or "").startswith(str(year))), None)
+            if confirmed is not None:
+                witness = {"case_name": confirmed.get("case_name"), "date": confirmed.get("date"),
+                           "url": confirmed.get("url"), "confirmed_by": "party name + decision year"}
+                return [self._receipt(claim, ReceiptStatus.RAN, Stance.SUPPORT, "VERIFIED_NAME_YEAR", 0.9, witness, elapsed())]
+        witness = {"case_name": matches[0].get("case_name"), "brief_year": year,
+                   "candidate_dates": [c.get("date") for c in matches[:5]]}
+        return [self._receipt(claim, ReceiptStatus.RAN, Stance.UNRESOLVED, "NAME_ONLY", 0.3, witness, elapsed())]

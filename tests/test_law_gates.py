@@ -8,6 +8,7 @@ from halotheia.law_gates import (
     CitationCacheGate,
     CitationLookupGate,
     FallbackResolver,
+    NameYearGate,
     QuoteAttributionGate,
     judge_citation,
 )
@@ -32,13 +33,13 @@ def record(cite: str = "1 U.S. 1", *, found: bool = True, case_name: str | None 
 
 
 def claim(cites: tuple[str, ...] = ("1 U.S. 1",), case_name: str = "Smith v. Jones",
-          quotes: tuple[str, ...] = ()) -> ClaimEnvelope:
+          quotes: tuple[str, ...] = (), year: str | None = None) -> ClaimEnvelope:
     return ClaimEnvelope.create(
         text=f"{case_name} is correctly cited as {cites[0]}",
         subject=case_name,
         relation="cited_as",
         obj=cites[0],
-        context={"cites": list(cites), "case_name": case_name, "quotes": list(quotes)},
+        context={"cites": list(cites), "case_name": case_name, "quotes": list(quotes), "year": year},
         requested=frozenset({Capability.COHERENCE}) if quotes else frozenset(),
     )
 
@@ -177,6 +178,49 @@ def test_fallback_skips_the_secondary_when_primary_already_found():
     assert resolver("1 U.S. 1") is hit
     assert resolver.fallback_calls == 0
     assert calls == []
+
+
+def test_name_year_recovers_a_reporter_mismatched_case():
+    """573 U.S. 169 misses the citation index; name+year confirms Abramski (2014)."""
+    candidates = [{"case_name": "Abramski v. United States", "date": "2014-06-16", "url": "https://x/"}]
+    lab = WiringLab([NameYearGate(lambda name: candidates, names_agree)], policy=POLICY)
+    decision = lab.evaluate(
+        claim(("573 U.S. 169",), "Abramski v. United States", year="2014"), CouncilWiring()).decision
+    assert decision.state == DecisionState.ACCEPT
+    assert decision.receipts[0].native_verdict == "VERIFIED_NAME_YEAR"
+
+
+def test_name_agreement_without_year_match_stays_in_review():
+    """Safety: name matches but the year does not — never an acceptance."""
+    candidates = [{"case_name": "Abramski v. United States", "date": "1999-01-01", "url": "https://x/"}]
+    lab = WiringLab([NameYearGate(lambda name: candidates, names_agree)], policy=POLICY)
+    decision = lab.evaluate(
+        claim(("573 U.S. 169",), "Abramski v. United States", year="2014"), CouncilWiring()).decision
+    assert decision.state == DecisionState.QUARANTINE
+    assert decision.receipts[0].native_verdict == "NAME_ONLY"
+
+
+def test_name_year_reports_not_found_when_no_party_match():
+    lab = WiringLab([NameYearGate(lambda name: [{"case_name": "Unrelated Case", "date": "2014-01-01"}], names_agree)],
+                    policy=POLICY)
+    decision = lab.evaluate(claim(("573 U.S. 169",), "Abramski v. United States", year="2014"), CouncilWiring()).decision
+    assert decision.state == DecisionState.QUARANTINE
+    assert decision.receipts[0].native_verdict == "NAME_NOT_FOUND"
+
+
+def test_name_year_escalates_only_when_citation_tiers_miss():
+    """Adaptive: a citation-confirmed claim never pays for the name search."""
+    name_calls = []
+    lab = WiringLab(
+        [
+            CitationCacheGate(lambda cite: record(cite), names_agree),
+            NameYearGate(lambda name: name_calls.append(name) or [], names_agree),
+        ],
+        policy=POLICY,
+    )
+    decision = lab.evaluate(claim(year="2014"), AdaptiveWiring()).decision
+    assert decision.state == DecisionState.ACCEPT
+    assert name_calls == []
 
 
 def test_uncheckable_quote_degrades_to_quarantine():
