@@ -57,18 +57,30 @@ def load_corpus_module():
 
 
 class RecordSource:
-    """Cache-backed record source that counts would-be live lookups."""
+    """Cache-backed record source that counts would-be live lookups. When a
+    search-fallback cache is supplied, the tier-1 lookup consults it for any
+    citation the exact endpoint missed (Option 0)."""
 
-    def __init__(self, cache: dict[str, dict]) -> None:
+    def __init__(self, cache: dict[str, dict], search_cache: dict[str, dict] | None = None) -> None:
         self.cache = cache
+        self.search_cache = search_cache
         self.live_calls = 0
+        self.recovered: set[str] = set()
 
     def cached(self, cite: str) -> dict | None:
         return self.cache.get(cite)
 
     def live(self, cite: str) -> dict:
         self.live_calls += 1
-        return self.cache.get(cite) or {
+        record = self.cache.get(cite)
+        if record is not None and record.get("found"):
+            return record
+        if self.search_cache is not None:
+            alternate = self.search_cache.get(cite)
+            if alternate is not None and alternate.get("found"):
+                self.recovered.add(cite)
+                return alternate
+        return record or {
             "cite": cite, "found": False, "case_name": None, "url": None,
             "cluster_id": None, "hits": 0, "note": "not harvested", "candidates": [],
         }
@@ -87,6 +99,21 @@ def harvest(client: CourtListener, cites: list[str], cache: dict[str, dict]) -> 
         lookup = lookups.get(cite)
         if lookup is not None:
             cache[cite] = asdict(lookup)
+    return time.perf_counter() - started, len(missing)
+
+
+def harvest_search(client: CourtListener, cites: list[str], search_cache: dict[str, dict]) -> tuple[float, int]:
+    """Option 0: consult the fuzzy search endpoint for the citations the exact
+    endpoint missed. Same database, different query; recovers cases the exact
+    citation-lookup does not resolve (live-run 2026-07-20)."""
+    missing = [cite for cite in cites if cite not in search_cache]
+    if not missing:
+        return 0.0, 0
+    started = time.perf_counter()
+    for cite in missing:
+        record = asdict(client.lookup(cite))
+        record["note"] = "search-endpoint fallback: " + (record.get("note") or "")
+        search_cache[cite] = record
     return time.perf_counter() - started, len(missing)
 
 
@@ -173,6 +200,8 @@ def main() -> None:
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--quotes", action="store_true",
                         help="enable the tier-2 quote-attribution gate (needs a token)")
+    parser.add_argument("--fallback", action="store_true",
+                        help="Option 0: recover exact-endpoint misses via the search endpoint")
     parser.add_argument("--out", type=Path, default=ROOT / "benchmarks" / "law")
     args = parser.parse_args()
 
@@ -200,7 +229,26 @@ def main() -> None:
     print(f"harvest: {harvested} new lookups of {len(unique_cites)} unique cites "
           f"in {harvest_seconds:.1f}s (cache: {cache_path.name})")
 
-    source = RecordSource(cache)
+    search_cache: dict[str, dict] | None = None
+    fallback_summary = None
+    if args.fallback:
+        search_path = args.out / "citation_search_cache.json"
+        search_cache = json.loads(search_path.read_text(encoding="utf-8")) if search_path.exists() else {}
+        exact_misses = [cite for cite in unique_cites if not cache.get(cite, {}).get("found")]
+        fb_seconds, fb_new = harvest_search(client, exact_misses, search_cache)
+        search_path.write_text(json.dumps(search_cache, indent=1, sort_keys=True), encoding="utf-8")
+        recovered = [c for c in exact_misses if search_cache.get(c, {}).get("found")]
+        fallback_summary = {
+            "exact_misses": len(exact_misses),
+            "new_search_lookups": fb_new,
+            "seconds": round(fb_seconds, 1),
+            "recovered_by_search": len(recovered),
+            "still_unresolved": len(exact_misses) - len(recovered),
+        }
+        print(f"fallback: search endpoint recovered {len(recovered)}/{len(exact_misses)} "
+              f"exact-endpoint misses in {fb_seconds:.1f}s (cache: {search_path.name})")
+
+    source = RecordSource(cache, search_cache)
     gates = [
         CitationCacheGate(source.cached, names_agree, engine_version="citation_cache/1"),
         CitationLookupGate(source.live, names_agree, engine_version="courtlistener/v4"),
@@ -274,6 +322,7 @@ def main() -> None:
             "seconds": round(harvest_seconds, 1),
             "token": bool(client.token),
         },
+        "fallback": fallback_summary,
         "population": population,
         "sentinels": sentinels,
     }

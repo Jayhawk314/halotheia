@@ -7,6 +7,7 @@ from halotheia.contracts import DecisionState, ReceiptStatus, Stance
 from halotheia.law_gates import (
     CitationCacheGate,
     CitationLookupGate,
+    FallbackResolver,
     QuoteAttributionGate,
     judge_citation,
 )
@@ -143,6 +144,39 @@ def test_fabricated_quote_rejects_even_when_citation_verifies():
     assert decision.state == DecisionState.REJECT
     quote_receipt = next(r for r in decision.receipts if r.engine == "opinion_quotes")
     assert quote_receipt.native_verdict == "QUOTE_NOT_IN_OPINION"
+
+
+def test_fallback_recovers_a_primary_miss_from_the_secondary():
+    """The exact endpoint misses 600 U.S. 477; search resolves Biden v. Nebraska."""
+    not_found = record("600 U.S. 477", found=False, case_name=None)
+    search_hit = record("600 U.S. 477", case_name="Biden v. Nebraska", cluster_id=99)
+    resolver = FallbackResolver(lambda cite: not_found, lambda cite: search_hit)
+    lab = WiringLab([CitationLookupGate(resolver, names_agree)], policy=POLICY)
+    decision = lab.evaluate(claim(("600 U.S. 477",), "Biden v. Nebraska"), CouncilWiring()).decision
+    assert decision.state == DecisionState.ACCEPT
+    assert decision.receipts[0].native_verdict == "VERIFIED"
+    assert resolver.fallback_calls == 1
+    assert resolver.recovered == ["600 U.S. 477"]
+
+
+def test_fallback_never_forces_acceptance_on_a_mismatched_fuzzy_hit():
+    """Safety: a search hit whose parties disagree lands in review, not VERIFIED."""
+    not_found = record("149 U.S. 698", found=False, case_name=None)
+    wrong_hit = record("149 U.S. 698", case_name="Some Unrelated Modern Case", cluster_id=1)
+    resolver = FallbackResolver(lambda cite: not_found, lambda cite: wrong_hit)
+    lab = WiringLab([CitationLookupGate(resolver, names_agree)], policy=POLICY)
+    decision = lab.evaluate(claim(("149 U.S. 698",), "Fox v. Standard Oil"), CouncilWiring()).decision
+    assert decision.state == DecisionState.QUARANTINE
+    assert decision.receipts[0].native_verdict == "NAME_MISMATCH"
+
+
+def test_fallback_skips_the_secondary_when_primary_already_found():
+    hit = record("1 U.S. 1")
+    calls = []
+    resolver = FallbackResolver(lambda cite: hit, lambda cite: calls.append(cite))
+    assert resolver("1 U.S. 1") is hit
+    assert resolver.fallback_calls == 0
+    assert calls == []
 
 
 def test_uncheckable_quote_degrades_to_quarantine():

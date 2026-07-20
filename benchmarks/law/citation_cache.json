@@ -144,16 +144,24 @@
   "url": "https://www.courtlistener.com/opinion/4479379/marinello-v-united-states/"
  },
  "138 S. Ct. 1118": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "Hall v. Hall",
+    "cluster_id": 4481138,
+    "court": null,
+    "date": "2018-03-27",
+    "url": "https://www.courtlistener.com/opinion/4481138/hall-v-hall/"
+   }
+  ],
+  "case_name": "Hall v. Hall",
   "cite": "138 S. Ct. 1118",
-  "cluster_id": null,
+  "cluster_id": 4481138,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2018-03-27",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/4481138/hall-v-hall/"
  },
  "139 S. Ct. 2551": {
   "candidates": [
@@ -456,16 +464,24 @@
   "url": null
  },
  "208 F.3d 299": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "Herrera-Inirio v. Immigration & Naturalization Service",
+    "cluster_id": 198873,
+    "court": null,
+    "date": "2000-04-05",
+    "url": "https://www.courtlistener.com/opinion/198873/herrera-inirio-v-immigration-naturalization-service/"
+   }
+  ],
+  "case_name": "Herrera-Inirio v. Immigration & Naturalization Service",
   "cite": "208 F.3d 299",
-  "cluster_id": null,
+  "cluster_id": 198873,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2000-04-05",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/198873/herrera-inirio-v-immigration-naturalization-service/"
  },
  "228 F.3d 1043": {
   "candidates": [],
@@ -700,16 +716,24 @@
   "url": "https://www.courtlistener.com/opinion/2572714/united-states-v-angelos/"
  },
  "36 F.3d 1118": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "United States v. John C. Kelley",
+    "cluster_id": 679498,
+    "court": null,
+    "date": "1994-09-27",
+    "url": "https://www.courtlistener.com/opinion/679498/united-states-v-john-c-kelley/"
+   }
+  ],
+  "case_name": "United States v. John C. Kelley",
   "cite": "36 F.3d 1118",
-  "cluster_id": null,
+  "cluster_id": 679498,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "1994-09-27",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/679498/united-states-v-john-c-kelley/"
  },
  "365 U.S. 301": {
   "candidates": [
@@ -732,16 +756,24 @@
   "url": "https://www.courtlistener.com/opinion/106176/green-v-united-states/"
  },
  "37 F. Supp. 2d 1": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "United States v. Kanchanalak",
+    "cluster_id": 2415760,
+    "court": null,
+    "date": "1999-02-09",
+    "url": "https://www.courtlistener.com/opinion/2415760/united-states-v-kanchanalak/"
+   }
+  ],
+  "case_name": "United States v. Kanchanalak",
   "cite": "37 F. Supp. 2d 1",
-  "cluster_id": null,
+  "cluster_id": 2415760,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "1999-02-09",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/2415760/united-states-v-kanchanalak/"
  },
  "38 F.4th 382": {
   "candidates": [
@@ -804,16 +836,24 @@
   "url": "https://www.courtlistener.com/opinion/107978/north-carolina-v-pearce/"
  },
  "396 F.3d 1125": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "Cruz-Garza v. Ashcroft",
+    "cluster_id": 165476,
+    "court": null,
+    "date": "2005-02-02",
+    "url": "https://www.courtlistener.com/opinion/165476/cruz-garza-v-ashcroft/"
+   }
+  ],
+  "case_name": "Cruz-Garza v. Ashcroft",
   "cite": "396 F.3d 1125",
-  "cluster_id": null,
+  "cluster_id": 165476,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2005-02-02",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/165476/cruz-garza-v-ashcroft/"
  },
  "41 F.4th 1271": {
   "candidates": [
@@ -1116,7 +1156,7 @@
   "date": null,
   "found": false,
   "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
+  "note": "citation not found",
   "url": null
  },
  "457 U.S. 31": {
@@ -1280,16 +1320,24 @@
   "url": "https://www.courtlistener.com/opinion/795908/christopher-pickering-v-alberto-gonzales-attorney-general/"
  },
  "467 F.3d 1185": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "Nath v. Gonzales",
+    "cluster_id": 3039384,
+    "court": null,
+    "date": "2006-11-02",
+    "url": "https://www.courtlistener.com/opinion/3039384/nath-v-gonzales/"
+   }
+  ],
+  "case_name": "Nath v. Gonzales",
   "cite": "467 F.3d 1185",
-  "cluster_id": null,
+  "cluster_id": 3039384,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2006-11-02",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/3039384/nath-v-gonzales/"
  },
  "47 F.4th 1055": {
   "candidates": [],
@@ -1444,28 +1492,44 @@
   "url": "https://www.courtlistener.com/opinion/112227/davis-v-michigan-department-of-the-treasury/"
  },
  "494 F.2d 850": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "Teresa Simpson, Administratrix of the Estate of Raymond K. Simpson, Deceased v. Motorists Mutual Insurance Company",
+    "cluster_id": 318288,
+    "court": null,
+    "date": "1974-05-29",
+    "url": "https://www.courtlistener.com/opinion/318288/teresa-simpson-administratrix-of-the-estate-of-raymond-k-simpson/"
+   }
+  ],
+  "case_name": "Teresa Simpson, Administratrix of the Estate of Raymond K. Simpson, Deceased v. Motorists Mutual Insurance Company",
   "cite": "494 F.2d 850",
-  "cluster_id": null,
+  "cluster_id": 318288,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "1974-05-29",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/318288/teresa-simpson-administratrix-of-the-estate-of-raymond-k-simpson/"
  },
  "495 F.3d 17": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "Saleh v. Gonzales",
+    "cluster_id": 1396148,
+    "court": null,
+    "date": "2007-08-03",
+    "url": "https://www.courtlistener.com/opinion/1396148/saleh-v-gonzales/"
+   }
+  ],
+  "case_name": "Saleh v. Gonzales",
   "cite": "495 F.3d 17",
-  "cluster_id": null,
+  "cluster_id": 1396148,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2007-08-03",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/1396148/saleh-v-gonzales/"
  },
  "5 Wheat. 76": {
   "candidates": [
@@ -2104,16 +2168,24 @@
   "url": null
  },
  "575 F.3d 164": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "United States v. Perez",
+    "cluster_id": 1214149,
+    "court": null,
+    "date": "2009-08-03",
+    "url": "https://www.courtlistener.com/opinion/1214149/united-states-v-perez/"
+   }
+  ],
+  "case_name": "United States v. Perez",
   "cite": "575 F.3d 164",
-  "cluster_id": null,
+  "cluster_id": 1214149,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2009-08-03",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/1214149/united-states-v-perez/"
  },
  "576 U.S. 591": {
   "candidates": [
@@ -2484,7 +2556,7 @@
   "date": null,
   "found": false,
   "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
+  "note": "citation not found",
   "url": null
  },
  "600 U.S. 477": {
@@ -2568,16 +2640,24 @@
   "url": "https://www.courtlistener.com/opinion/150284/united-states-v-brooks/"
  },
  "611 F.3d 1337": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "Roberto Garces v. United States Attorney General",
+    "cluster_id": 151608,
+    "court": null,
+    "date": "2010-07-27",
+    "url": "https://www.courtlistener.com/opinion/151608/roberto-garces-v-united-states-attorney-general/"
+   }
+  ],
+  "case_name": "Roberto Garces v. United States Attorney General",
   "cite": "611 F.3d 1337",
-  "cluster_id": null,
+  "cluster_id": 151608,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2010-07-27",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/151608/roberto-garces-v-united-states-attorney-general/"
  },
  "616 F.2d 455": {
   "candidates": [],
@@ -2672,16 +2752,24 @@
   "url": "https://www.courtlistener.com/opinion/218182/united-states-v-taylor/"
  },
  "667 F.3d 448": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "Dung Phan v. Holder",
+    "cluster_id": 621912,
+    "court": null,
+    "date": "2012-02-01",
+    "url": "https://www.courtlistener.com/opinion/621912/dung-phan-v-holder/"
+   }
+  ],
+  "case_name": "Dung Phan v. Holder",
   "cite": "667 F.3d 448",
-  "cluster_id": null,
+  "cluster_id": 621912,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2012-02-01",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/621912/dung-phan-v-holder/"
  },
  "69 N.E.3d 1132": {
   "candidates": [],
@@ -2716,16 +2804,24 @@
   "url": "https://www.courtlistener.com/opinion/6694371/lockwood-v-jones/"
  },
  "710 F.3d 1124": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "United States v. Gordon",
+    "cluster_id": 855331,
+    "court": null,
+    "date": "2013-03-15",
+    "url": "https://www.courtlistener.com/opinion/855331/united-states-v-gordon/"
+   }
+  ],
+  "case_name": "United States v. Gordon",
   "cite": "710 F.3d 1124",
-  "cluster_id": null,
+  "cluster_id": 855331,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2013-03-15",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/855331/united-states-v-gordon/"
  },
  "711 F.3d 803": {
   "candidates": [
@@ -2828,16 +2924,24 @@
   "url": "https://www.courtlistener.com/opinion/2648370/united-states-v-floyd/"
  },
  "746 F.3d 273": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "United States v. Anthony Volpendesto",
+    "cluster_id": 2708777,
+    "court": null,
+    "date": "2014-03-24",
+    "url": "https://www.courtlistener.com/opinion/2708777/united-states-v-anthony-volpendesto/"
+   }
+  ],
+  "case_name": "United States v. Anthony Volpendesto",
   "cite": "746 F.3d 273",
-  "cluster_id": null,
+  "cluster_id": 2708777,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2014-03-24",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/2708777/united-states-v-anthony-volpendesto/"
  },
  "752 F.2d 995": {
   "candidates": [
@@ -2900,16 +3004,24 @@
   "url": "https://www.courtlistener.com/opinion/88199/united-states-v-ayres/"
  },
  "764 F.2d 442": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "Thomas Dodrill v. Robert Ludt, Niles Police Department John A. Ross, Niles Police Department and City of Niles",
+    "cluster_id": 453384,
+    "court": null,
+    "date": "1985-06-11",
+    "url": "https://www.courtlistener.com/opinion/453384/thomas-dodrill-v-robert-ludt-niles-police-department-john-a-ross-niles/"
+   }
+  ],
+  "case_name": "Thomas Dodrill v. Robert Ludt, Niles Police Department John A. Ross, Niles Police Department and City of Niles",
   "cite": "764 F.2d 442",
-  "cluster_id": null,
+  "cluster_id": 453384,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "1985-06-11",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/453384/thomas-dodrill-v-robert-ludt-niles-police-department-john-a-ross-niles/"
  },
  "767 F.3d 216": {
   "candidates": [
@@ -3012,16 +3124,24 @@
   "url": "https://www.courtlistener.com/opinion/2788483/united-states-v-elfred-william-petruk/"
  },
  "80 F.4th 1245": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "United States v. William Raymond Beach",
+    "cluster_id": 9423572,
+    "court": null,
+    "date": "2023-08-30",
+    "url": "https://www.courtlistener.com/opinion/9423572/united-states-v-william-raymond-beach/"
+   }
+  ],
+  "case_name": "United States v. William Raymond Beach",
   "cite": "80 F.4th 1245",
-  "cluster_id": null,
+  "cluster_id": 9423572,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2023-08-30",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/9423572/united-states-v-william-raymond-beach/"
  },
  "833 F.3d 797": {
   "candidates": [
@@ -3196,28 +3316,44 @@
   "url": "https://www.courtlistener.com/opinion/552750/united-states-v-oliver-l-north/"
  },
  "921 F.3d 421": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "United States v. Patrick Sutherland",
+    "cluster_id": 4611927,
+    "court": null,
+    "date": "2019-04-19",
+    "url": "https://www.courtlistener.com/opinion/4611927/united-states-v-patrick-sutherland/"
+   }
+  ],
+  "case_name": "United States v. Patrick Sutherland",
   "cite": "921 F.3d 421",
-  "cluster_id": null,
+  "cluster_id": 4611927,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "2019-04-19",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/4611927/united-states-v-patrick-sutherland/"
  },
  "923 F.2d 758": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "Hughes Anderson Bagley, Jr. v. Cmc Real Estate Corporation, AKA Chicago, Milwaukee, St. Paul & Pacific Railroad Donald E. Mitchell Norman W. Prins",
+    "cluster_id": 554116,
+    "court": null,
+    "date": "1991-01-22",
+    "url": "https://www.courtlistener.com/opinion/554116/hughes-anderson-bagley-jr-v-cmc-real-estate-corporation-aka-chicago/"
+   }
+  ],
+  "case_name": "Hughes Anderson Bagley, Jr. v. Cmc Real Estate Corporation, AKA Chicago, Milwaukee, St. Paul & Pacific Railroad Donald E. Mitchell Norman W. Prins",
   "cite": "923 F.2d 758",
-  "cluster_id": null,
+  "cluster_id": 554116,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "1991-01-22",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/554116/hughes-anderson-bagley-jr-v-cmc-real-estate-corporation-aka-chicago/"
  },
  "928 F.2d 654": {
   "candidates": [
@@ -3332,16 +3468,24 @@
   "url": null
  },
  "951 F.2d 369": {
-  "candidates": [],
-  "case_name": null,
+  "candidates": [
+   {
+    "case_name": "United States v. John M. Poindexter",
+    "cluster_id": 573867,
+    "court": null,
+    "date": "1992-07-08",
+    "url": "https://www.courtlistener.com/opinion/573867/united-states-v-john-m-poindexter/"
+   }
+  ],
+  "case_name": "United States v. John M. Poindexter",
   "cite": "951 F.2d 369",
-  "cluster_id": null,
+  "cluster_id": 573867,
   "court": null,
-  "date": null,
-  "found": false,
-  "hits": 0,
-  "note": "exact citation lookup unavailable (HTTP 429)",
-  "url": null
+  "date": "1992-07-08",
+  "found": true,
+  "hits": 1,
+  "note": "exact citation lookup",
+  "url": "https://www.courtlistener.com/opinion/573867/united-states-v-john-m-poindexter/"
  },
  "97 U.S. 509": {
   "candidates": [

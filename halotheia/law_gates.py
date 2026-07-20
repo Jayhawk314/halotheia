@@ -62,6 +62,40 @@ def _witness(record: Record) -> dict[str, Any]:
     return {key: record.get(key) for key in ("cite", "case_name", "url", "cluster_id", "hits", "note")}
 
 
+class FallbackResolver:
+    """A resolver that consults a secondary source when the primary comes up
+    empty. Both are injected ``cite -> record | None`` callables.
+
+    Motivation (live run 2026-07-20): CourtListener's exact citation-lookup
+    endpoint returned NOT_FOUND for citations its own search endpoint resolves
+    (``600 U.S. 477`` -> Biden v. Nebraska). Chaining a fuzzy secondary behind
+    the exact primary recovers those without any new data source. The secondary
+    is only paid on a primary miss, and it never forces acceptance: a recovered
+    record still faces ``judge_citation``'s fail-closed name agreement, so a
+    fuzzy hit whose parties disagree lands in review, not in ``VERIFIED``.
+
+    ``fallback_calls`` and ``recovered`` make the secondary's cost and yield
+    measurable.
+    """
+
+    def __init__(self, primary: Resolver, secondary: Resolver) -> None:
+        self.primary = primary
+        self.secondary = secondary
+        self.fallback_calls = 0
+        self.recovered: list[str] = []
+
+    def __call__(self, cite: str) -> Record | None:
+        record = self.primary(cite)
+        if record is not None and record.get("found"):
+            return record
+        self.fallback_calls += 1
+        alternate = self.secondary(cite)
+        if alternate is not None and alternate.get("found"):
+            self.recovered.append(cite)
+            return alternate
+        return alternate if alternate is not None else record
+
+
 def judge_citation(
     case_name: str | None,
     records: Sequence[Record | None],
