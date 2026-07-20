@@ -1,0 +1,212 @@
+{
+ "protocol": {
+  "corpus": "five hash-pinned born-digital appellate briefs (aletheia benchmarks/law)",
+  "engines": "aletheia law vertical via injected halotheia gates",
+  "tiers": "0 citation_cache / 1 courtlistener lookup",
+  "comparison": "cache-warm after one explicit harvest pass; per-wiring live cost is counted, not re-paid",
+  "sentinel_warning": "sentinels are human-curated regression targets, not an unbiased recall sample",
+  "name_mismatch_policy": "party-name disagreement fails closed to NAME_MISMATCH quarantine (live-run 2026-07-19: abbreviated/reversed captions made all five would-be contradictions false)"
+ },
+ "harvest": {
+  "unique_cites": 197,
+  "new_lookups": 0,
+  "seconds": 0.0,
+  "token": true
+ },
+ "population": {
+  "sequential": {
+   "accepted": 112,
+   "quarantined": 87,
+   "rejected": 0,
+   "review_rate": 0.4372,
+   "review_reasons": {
+    "NOT_FOUND": 66,
+    "UNCONFIRMED_MATCH": 16,
+    "NAME_MISMATCH": 5
+   },
+   "receipts": 398,
+   "would_be_live_lookups": 199,
+   "wall_seconds": 0.03,
+   "per_brief": {
+    "chiles_amicus": {
+     "accept": 12,
+     "quarantine": 18
+    },
+    "duffey_merits": {
+     "quarantine": 25,
+     "accept": 59
+    },
+    "fischer_merits": {
+     "accept": 30,
+     "quarantine": 26
+    },
+    "us_v_trump_petition": {
+     "quarantine": 12,
+     "accept": 8
+    },
+    "wolford_amicus": {
+     "accept": 3,
+     "quarantine": 6
+    }
+   }
+  },
+  "council": {
+   "accepted": 112,
+   "quarantined": 87,
+   "rejected": 0,
+   "review_rate": 0.4372,
+   "review_reasons": {
+    "NOT_FOUND": 66,
+    "UNCONFIRMED_MATCH": 16,
+    "NAME_MISMATCH": 5
+   },
+   "receipts": 398,
+   "would_be_live_lookups": 199,
+   "wall_seconds": 0.031,
+   "per_brief": {
+    "chiles_amicus": {
+     "accept": 12,
+     "quarantine": 18
+    },
+    "duffey_merits": {
+     "quarantine": 25,
+     "accept": 59
+    },
+    "fischer_merits": {
+     "accept": 30,
+     "quarantine": 26
+    },
+    "us_v_trump_petition": {
+     "quarantine": 12,
+     "accept": 8
+    },
+    "wolford_amicus": {
+     "accept": 3,
+     "quarantine": 6
+    }
+   }
+  },
+  "adaptive": {
+   "accepted": 112,
+   "quarantined": 87,
+   "rejected": 0,
+   "review_rate": 0.4372,
+   "review_reasons": {
+    "NOT_FOUND": 66,
+    "UNCONFIRMED_MATCH": 16,
+    "NAME_MISMATCH": 5
+   },
+   "receipts": 286,
+   "would_be_live_lookups": 87,
+   "wall_seconds": 0.022,
+   "per_brief": {
+    "chiles_amicus": {
+     "accept": 12,
+     "quarantine": 18
+    },
+    "duffey_merits": {
+     "quarantine": 25,
+     "accept": 59
+    },
+    "fischer_merits": {
+     "accept": 30,
+     "quarantine": 26
+    },
+    "us_v_trump_petition": {
+     "quarantine": 12,
+     "accept": 8
+    },
+    "wolford_amicus": {
+     "accept": 3,
+     "quarantine": 6
+    }
+   }
+  },
+  "adversarial": {
+   "accepted": 112,
+   "quarantined": 87,
+   "rejected": 0,
+   "review_rate": 0.4372,
+   "review_reasons": {
+    "NOT_FOUND": 66,
+    "UNCONFIRMED_MATCH": 16,
+    "NAME_MISMATCH": 5
+   },
+   "receipts": 398,
+   "would_be_live_lookups": 199,
+   "wall_seconds": 0.031,
+   "per_brief": {
+    "chiles_amicus": {
+     "accept": 12,
+     "quarantine": 18
+    },
+    "duffey_merits": {
+     "quarantine": 25,
+     "accept": 59
+    },
+    "fischer_merits": {
+     "accept": 30,
+     "quarantine": 26
+    },
+    "us_v_trump_petition": {
+     "quarantine": 12,
+     "accept": 8
+    },
+    "wolford_amicus": {
+     "accept": 3,
+     "quarantine": 6
+    }
+   }
+  }
+ },
+ "sentinels": {
+  "sequential": {
+   "scenarios": 44,
+   "accepted_as_expected": 18,
+   "recall_of_known_good": 0.4091,
+   "quarantined": 26,
+   "rejected": 0,
+   "mean_receipt_fraction": 0.4091,
+   "objectives": {
+    "safety_first": 434.0,
+    "exploration_first": 79.74
+   }
+  },
+  "council": {
+   "scenarios": 44,
+   "accepted_as_expected": 18,
+   "recall_of_known_good": 0.4091,
+   "quarantined": 26,
+   "rejected": 0,
+   "mean_receipt_fraction": 0.4091,
+   "objectives": {
+    "safety_first": 434.0,
+    "exploration_first": 79.74
+   }
+  },
+  "adaptive": {
+   "scenarios": 44,
+   "accepted_as_expected": 18,
+   "recall_of_known_good": 0.4091,
+   "quarantined": 26,
+   "rejected": 0,
+   "mean_receipt_fraction": 0.4091,
+   "objectives": {
+    "safety_first": 434.0,
+    "exploration_first": 79.74
+   }
+  },
+  "adversarial": {
+   "scenarios": 44,
+   "accepted_as_expected": 18,
+   "recall_of_known_good": 0.4091,
+   "quarantined": 26,
+   "rejected": 0,
+   "mean_receipt_fraction": 0.4091,
+   "objectives": {
+    "safety_first": 434.0,
+    "exploration_first": 79.74
+   }
+  }
+ }
+}
