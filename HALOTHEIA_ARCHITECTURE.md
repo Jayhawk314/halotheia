@@ -7,6 +7,40 @@ separate. The invariant is simple:
 > A wiring may decide which engine runs next. It may not rewrite what an engine
 > actually returned, hide a fallback, or turn an experimental result into proof.
 
+## What is built and proven (status, 2026-07-20)
+
+The kernel below is no longer only a vision. The court has been demonstrated
+end to end on three real domains, all through the same contracts, wirings, and
+`ConstitutionalPolicy`, with decisions invariant across all four wirings:
+
+- **LLM honesty** (`halotheia/honesty.py`, `examples/honesty_mcp_server.py`) —
+  session-standing verification that reproduces the origin-story catch by
+  construction: a claim about an unopened file is HOLLOW, a conclusion on an
+  unaccepted premise inherits it, a self-contradiction is rejected. Pure stdlib
+  core, hash-chained ledger, slip-on MCP server. 7 tests.
+- **Legal citations** (`halotheia/law_gates.py`, `examples/law_scoreboard.py`) —
+  tiered gates over the real CourtListener API. Measured on five hash-pinned
+  Supreme Court/DOJ briefs (199 citations): human-review rate driven 43.7% →
+  14.6% with **zero false verifications**, almost entirely by better querying,
+  not new data. The name-matching follow-through was handed to and completed by
+  the aletheia session.
+- **Financial audit** (`halotheia/audit_gates.py`, `examples/audit_scoreboard.py`)
+  — noesi-cpa's `SeamVerdict` engines wrapped as gates; ACCEPT/QUARANTINE/REJECT
+  reproduce the auditor's workpaper / research-queue / dismissed tri-partition.
+  Apollo nine-cycle engagement: 17 workpaper / 8 research / 0 dismissed, **zero
+  false clears**, 100% recall on proved exceptions.
+
+Real PRONOIA honesty and real Aletheia notarization are wrapped and tested
+(`examples/aletheia_smoke.py`). Court overhead is ~130 µs/claim (pure Python,
+zero deps). See [POSSIBILITY_MANUAL.md](POSSIBILITY_MANUAL.md) for the full use
+surface and [TECHNICAL_MANUAL.md](TECHNICAL_MANUAL.md) for the mechanics and math.
+
+**Still aspirational** (design intent below, not yet wired to real engines): the
+fast-court/slow-court split as drawn, the KOMPOSOS math engines (COG, the ZFC/CAT
+dual engine, Optimus), and the categorical layer (horns, Kan extensions, sheaves,
+fibrations, HoTT, game-theoretic scheduling). Their adapters in `halotheia.gates`
+are shells awaiting connection to the real engines.
+
 ## The three realities
 
 Do not merge these stores:
@@ -143,17 +177,34 @@ authoritative homes and removed on 2026-07-19. The authoritative homes are:
 Use editable installs or explicit adapter construction. Do not add copied
 trees or `sys.path` mutation as architecture.
 
-## Immediate experiments
+## Experiments
 
-1. Run synthetic known-truth graphs through all four wirings and measure the
-   safety/exploration objectives.
-2. Fix the COG-to-`DualEngineBridge` constructor seam (`StoreAdapter(category)`
-   is currently required) and expose fallback depth in the receipt.
-3. Wrap real COG, dual ZFC/CAT, PRONOIA honesty, and Aletheia using the adapters
-   in `halotheia.gates` and `halotheia.audit`.
-4. Host the calibrated lab in uxok and hot-swap only wiring policies first.
-   Hot-swapping engine implementations comes after receipt equivalence tests.
-5. Promote a wiring only after its scoreboard beats the alternatives on held-
-   out truths, planted contradictions, degraded-engine cases, and resource
-   budgets.
+Done (see "What is built and proven"):
+
+- ~~Run known-truth corpora through all four wirings and measure objectives.~~
+  Superseded by real-corpus scoreboards (law: 199 citations; audit: Apollo) that
+  went beyond synthetic graphs. Wiring-invariance of decisions is confirmed.
+- ~~Wrap real PRONOIA honesty and Aletheia.~~ Done and tested.
+
+Open:
+
+1. **Wire the real KOMPOSOS math engines.** The `CogGate` and
+   `DualZfcCategoryGate` adapters in `halotheia.gates` are shells; connect them to
+   real COG and the ZFC/CAT dual engine, fix the COG-to-`DualEngineBridge`
+   constructor seam (`StoreAdapter(category)` is currently required), and expose
+   fallback depth in the receipt.
+2. **The AP-structural audit corpus.** Wire `unified_ap_audit` (Rockwood/ACL) to
+   add the cleared-batch "clean" claims, fusion, ORPHAN/CLASH policy seams, and
+   refusals — this is where cross-engine disagreement and false-clear rate become
+   measurable, and it needs the git-ignored ACL data present. It also needs the
+   disagreement→quarantine policy refinement (a proved exception colliding with a
+   reconciliation must quarantine, not reject).
+3. **Multi-candidate + reporter-normalized retrieval** to push the law review
+   rate below the current 14.6%, and the tier-2 quote-attribution run at scale.
+4. **Host the calibrated lab in uxok** and hot-swap wiring policies first;
+   hot-swapping engine implementations comes after receipt-equivalence tests.
+5. **Promote a wiring only** after its scoreboard beats the alternatives on
+   held-out truths, planted contradictions, degraded-engine cases, and resource
+   budgets. (The current three domains show decisions are wiring-invariant, so
+   promotion will turn on cost/latency, not correctness.)
 
