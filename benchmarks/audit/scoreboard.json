@@ -1,0 +1,209 @@
+{
+ "protocol": {
+  "corpus": "reconstructed Apollo Shoes nine-cycle engagement (noesi-cpa)",
+  "engine": "noesi nine-cycle recompute via one injected halotheia LOGIC gate",
+  "framing": "claim = 'this keyed finding is a reportable exception'; ACCEPT=workpaper, QUARANTINE=research, REJECT=dismissed",
+  "safety": "false_clears counts proved exceptions (CLASH) wrongly dismissed; must be 0",
+  "note": "Apollo has no AGREE/refusal verdicts, so no rejects arise; the disagreement->quarantine policy refinement is the AP-structural phase"
+ },
+ "population": {
+  "sequential": {
+   "workpaper_accept": 17,
+   "research_quarantine": 8,
+   "dismissed_reject": 0,
+   "review_rate": 0.32,
+   "review_reasons": {
+    "tension": 8
+   },
+   "false_clears": 0,
+   "wall_seconds": 0.002,
+   "by_cycle": {
+    "cash": {
+     "accept": 1
+    },
+    "financing": {
+     "accept": 1
+    },
+    "fixed_assets": {
+     "accept": 2
+    },
+    "inventory": {
+     "accept": 3,
+     "quarantine": 1
+    },
+    "journal_entries": {
+     "quarantine": 2
+    },
+    "payables": {
+     "accept": 4,
+     "quarantine": 1
+    },
+    "payroll": {
+     "accept": 1
+    },
+    "revenue_ar": {
+     "accept": 5,
+     "quarantine": 4
+    }
+   }
+  },
+  "council": {
+   "workpaper_accept": 17,
+   "research_quarantine": 8,
+   "dismissed_reject": 0,
+   "review_rate": 0.32,
+   "review_reasons": {
+    "tension": 8
+   },
+   "false_clears": 0,
+   "wall_seconds": 0.001,
+   "by_cycle": {
+    "cash": {
+     "accept": 1
+    },
+    "financing": {
+     "accept": 1
+    },
+    "fixed_assets": {
+     "accept": 2
+    },
+    "inventory": {
+     "accept": 3,
+     "quarantine": 1
+    },
+    "journal_entries": {
+     "quarantine": 2
+    },
+    "payables": {
+     "accept": 4,
+     "quarantine": 1
+    },
+    "payroll": {
+     "accept": 1
+    },
+    "revenue_ar": {
+     "accept": 5,
+     "quarantine": 4
+    }
+   }
+  },
+  "adaptive": {
+   "workpaper_accept": 17,
+   "research_quarantine": 8,
+   "dismissed_reject": 0,
+   "review_rate": 0.32,
+   "review_reasons": {
+    "tension": 8
+   },
+   "false_clears": 0,
+   "wall_seconds": 0.002,
+   "by_cycle": {
+    "cash": {
+     "accept": 1
+    },
+    "financing": {
+     "accept": 1
+    },
+    "fixed_assets": {
+     "accept": 2
+    },
+    "inventory": {
+     "accept": 3,
+     "quarantine": 1
+    },
+    "journal_entries": {
+     "quarantine": 2
+    },
+    "payables": {
+     "accept": 4,
+     "quarantine": 1
+    },
+    "payroll": {
+     "accept": 1
+    },
+    "revenue_ar": {
+     "accept": 5,
+     "quarantine": 4
+    }
+   }
+  },
+  "adversarial": {
+   "workpaper_accept": 17,
+   "research_quarantine": 8,
+   "dismissed_reject": 0,
+   "review_rate": 0.32,
+   "review_reasons": {
+    "tension": 8
+   },
+   "false_clears": 0,
+   "wall_seconds": 0.002,
+   "by_cycle": {
+    "cash": {
+     "accept": 1
+    },
+    "financing": {
+     "accept": 1
+    },
+    "fixed_assets": {
+     "accept": 2
+    },
+    "inventory": {
+     "accept": 3,
+     "quarantine": 1
+    },
+    "journal_entries": {
+     "quarantine": 2
+    },
+    "payables": {
+     "accept": 4,
+     "quarantine": 1
+    },
+    "payroll": {
+     "accept": 1
+    },
+    "revenue_ar": {
+     "accept": 5,
+     "quarantine": 4
+    }
+   }
+  }
+ },
+ "sentinels": {
+  "sequential": {
+   "proved_exceptions": 17,
+   "accepted_as_expected": 17,
+   "recall": 1.0,
+   "objectives": {
+    "safety_first": 238.0,
+    "exploration_first": 67.99
+   }
+  },
+  "council": {
+   "proved_exceptions": 17,
+   "accepted_as_expected": 17,
+   "recall": 1.0,
+   "objectives": {
+    "safety_first": 238.0,
+    "exploration_first": 67.99
+   }
+  },
+  "adaptive": {
+   "proved_exceptions": 17,
+   "accepted_as_expected": 17,
+   "recall": 1.0,
+   "objectives": {
+    "safety_first": 238.0,
+    "exploration_first": 67.99
+   }
+  },
+  "adversarial": {
+   "proved_exceptions": 17,
+   "accepted_as_expected": 17,
+   "recall": 1.0,
+   "objectives": {
+    "safety_first": 238.0,
+    "exploration_first": 67.99
+   }
+  }
+ }
+}
