@@ -21,42 +21,42 @@
   "still_unresolved": 16
  },
  "name_year": {
-  "review_names_searched": 34,
-  "new_name_lookups": 34,
-  "seconds": 375.7
+  "review_names_searched": 30,
+  "new_name_lookups": 0,
+  "seconds": 0.0
  },
  "population": {
   "sequential": {
-   "accepted": 151,
-   "quarantined": 48,
+   "accepted": 170,
+   "quarantined": 29,
    "rejected": 0,
-   "review_rate": 0.2412,
+   "review_rate": 0.1457,
    "review_reasons": {
-    "UNCONFIRMED_MATCH": 20,
-    "NAME_MISMATCH": 13,
-    "NAME_ONLY": 10,
-    "NAME_NOT_FOUND": 4,
+    "NAME_ONLY": 11,
+    "NAME_MISMATCH": 7,
+    "UNCONFIRMED_MATCH": 7,
+    "NAME_NOT_FOUND": 3,
     "NOT_FOUND": 1
    },
    "receipts": 597,
    "would_be_live_lookups": 199,
-   "wall_seconds": 0.051,
+   "wall_seconds": 0.081,
    "per_brief": {
     "chiles_amicus": {
-     "accept": 14,
-     "quarantine": 16
-    },
-    "duffey_merits": {
-     "accept": 75,
+     "accept": 21,
      "quarantine": 9
     },
+    "duffey_merits": {
+     "accept": 79,
+     "quarantine": 5
+    },
     "fischer_merits": {
-     "accept": 44,
-     "quarantine": 12
+     "accept": 50,
+     "quarantine": 6
     },
     "us_v_trump_petition": {
-     "quarantine": 6,
-     "accept": 14
+     "quarantine": 4,
+     "accept": 16
     },
     "wolford_amicus": {
      "accept": 4,
@@ -65,36 +65,36 @@
    }
   },
   "council": {
-   "accepted": 151,
-   "quarantined": 48,
+   "accepted": 170,
+   "quarantined": 29,
    "rejected": 0,
-   "review_rate": 0.2412,
+   "review_rate": 0.1457,
    "review_reasons": {
-    "UNCONFIRMED_MATCH": 20,
-    "NAME_MISMATCH": 13,
-    "NAME_ONLY": 10,
-    "NAME_NOT_FOUND": 4,
+    "NAME_ONLY": 11,
+    "NAME_MISMATCH": 7,
+    "UNCONFIRMED_MATCH": 7,
+    "NAME_NOT_FOUND": 3,
     "NOT_FOUND": 1
    },
    "receipts": 597,
    "would_be_live_lookups": 199,
-   "wall_seconds": 0.05,
+   "wall_seconds": 0.08,
    "per_brief": {
     "chiles_amicus": {
-     "accept": 14,
-     "quarantine": 16
-    },
-    "duffey_merits": {
-     "accept": 75,
+     "accept": 21,
      "quarantine": 9
     },
+    "duffey_merits": {
+     "accept": 79,
+     "quarantine": 5
+    },
     "fischer_merits": {
-     "accept": 44,
-     "quarantine": 12
+     "accept": 50,
+     "quarantine": 6
     },
     "us_v_trump_petition": {
-     "quarantine": 6,
-     "accept": 14
+     "quarantine": 4,
+     "accept": 16
     },
     "wolford_amicus": {
      "accept": 4,
@@ -103,36 +103,36 @@
    }
   },
   "adaptive": {
-   "accepted": 151,
-   "quarantined": 48,
+   "accepted": 170,
+   "quarantined": 29,
    "rejected": 0,
-   "review_rate": 0.2412,
+   "review_rate": 0.1457,
    "review_reasons": {
-    "UNCONFIRMED_MATCH": 20,
-    "NAME_MISMATCH": 13,
-    "NAME_ONLY": 10,
-    "NAME_NOT_FOUND": 4,
+    "NAME_ONLY": 11,
+    "NAME_MISMATCH": 7,
+    "UNCONFIRMED_MATCH": 7,
+    "NAME_NOT_FOUND": 3,
     "NOT_FOUND": 1
    },
-   "receipts": 327,
-   "would_be_live_lookups": 73,
-   "wall_seconds": 0.03,
+   "receipts": 292,
+   "would_be_live_lookups": 56,
+   "wall_seconds": 0.048,
    "per_brief": {
     "chiles_amicus": {
-     "accept": 14,
-     "quarantine": 16
-    },
-    "duffey_merits": {
-     "accept": 75,
+     "accept": 21,
      "quarantine": 9
     },
+    "duffey_merits": {
+     "accept": 79,
+     "quarantine": 5
+    },
     "fischer_merits": {
-     "accept": 44,
-     "quarantine": 12
+     "accept": 50,
+     "quarantine": 6
     },
     "us_v_trump_petition": {
-     "quarantine": 6,
-     "accept": 14
+     "quarantine": 4,
+     "accept": 16
     },
     "wolford_amicus": {
      "accept": 4,
@@ -141,36 +141,36 @@
    }
   },
   "adversarial": {
-   "accepted": 151,
-   "quarantined": 48,
+   "accepted": 170,
+   "quarantined": 29,
    "rejected": 0,
-   "review_rate": 0.2412,
+   "review_rate": 0.1457,
    "review_reasons": {
-    "UNCONFIRMED_MATCH": 20,
-    "NAME_MISMATCH": 13,
-    "NAME_ONLY": 10,
-    "NAME_NOT_FOUND": 4,
+    "NAME_ONLY": 11,
+    "NAME_MISMATCH": 7,
+    "UNCONFIRMED_MATCH": 7,
+    "NAME_NOT_FOUND": 3,
     "NOT_FOUND": 1
    },
    "receipts": 597,
    "would_be_live_lookups": 199,
-   "wall_seconds": 0.049,
+   "wall_seconds": 0.08,
    "per_brief": {
     "chiles_amicus": {
-     "accept": 14,
-     "quarantine": 16
-    },
-    "duffey_merits": {
-     "accept": 75,
+     "accept": 21,
      "quarantine": 9
     },
+    "duffey_merits": {
+     "accept": 79,
+     "quarantine": 5
+    },
     "fischer_merits": {
-     "accept": 44,
-     "quarantine": 12
+     "accept": 50,
+     "quarantine": 6
     },
     "us_v_trump_petition": {
-     "quarantine": 6,
-     "accept": 14
+     "quarantine": 4,
+     "accept": 16
     },
     "wolford_amicus": {
      "accept": 4,
@@ -181,51 +181,51 @@
  },
  "sentinels": {
   "sequential": {
-   "scenarios": 44,
-   "accepted_as_expected": 30,
-   "recall_of_known_good": 0.6818,
-   "quarantined": 14,
+   "scenarios": 46,
+   "accepted_as_expected": 36,
+   "recall_of_known_good": 0.7826,
+   "quarantined": 10,
    "rejected": 0,
-   "mean_receipt_fraction": 0.6818,
+   "mean_receipt_fraction": 0.7826,
    "objectives": {
-    "safety_first": 518.0,
-    "exploration_first": 124.09
+    "safety_first": 574.0,
+    "exploration_first": 146.78
    }
   },
   "council": {
-   "scenarios": 44,
-   "accepted_as_expected": 30,
-   "recall_of_known_good": 0.6818,
-   "quarantined": 14,
+   "scenarios": 46,
+   "accepted_as_expected": 36,
+   "recall_of_known_good": 0.7826,
+   "quarantined": 10,
    "rejected": 0,
-   "mean_receipt_fraction": 0.6818,
+   "mean_receipt_fraction": 0.7826,
    "objectives": {
-    "safety_first": 518.0,
-    "exploration_first": 124.1
+    "safety_first": 574.0,
+    "exploration_first": 146.79
    }
   },
   "adaptive": {
-   "scenarios": 44,
-   "accepted_as_expected": 30,
-   "recall_of_known_good": 0.6818,
-   "quarantined": 14,
+   "scenarios": 46,
+   "accepted_as_expected": 36,
+   "recall_of_known_good": 0.7826,
+   "quarantined": 10,
    "rejected": 0,
-   "mean_receipt_fraction": 0.6818,
+   "mean_receipt_fraction": 0.7826,
    "objectives": {
-    "safety_first": 518.0,
-    "exploration_first": 124.13
+    "safety_first": 574.0,
+    "exploration_first": 146.85
    }
   },
   "adversarial": {
-   "scenarios": 44,
-   "accepted_as_expected": 30,
-   "recall_of_known_good": 0.6818,
-   "quarantined": 14,
+   "scenarios": 46,
+   "accepted_as_expected": 36,
+   "recall_of_known_good": 0.7826,
+   "quarantined": 10,
    "rejected": 0,
-   "mean_receipt_fraction": 0.6818,
+   "mean_receipt_fraction": 0.7826,
    "objectives": {
-    "safety_first": 518.0,
-    "exploration_first": 124.09
+    "safety_first": 574.0,
+    "exploration_first": 146.78
    }
   }
  }
