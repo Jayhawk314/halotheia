@@ -101,6 +101,13 @@ Pass `proposer` and `tags` to the `assess` tools to get the per-model,
 per-domain breakdown — the vendor-neutral "which model holds up, about what,"
 measured as standing over time rather than asserted.
 
+A self-contained dashboard (theme-aware, no external requests — opens locally or
+publishes as an artifact):
+
+```powershell
+python -m halotheia.scorekeeping sessions/honesty.jsonl --html honesty.html
+```
+
 ## What it guarantees, and what it doesn't
 
 It certifies **standing** — that a real access event backs a claim in this

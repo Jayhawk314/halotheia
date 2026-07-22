@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from halotheia.honesty import HonestySession
-from halotheia.scorekeeping import load_assessments, score
+from halotheia.scorekeeping import load_assessments, render_html, score
 
 
 def _seed(path):
@@ -61,3 +61,23 @@ def test_empty_ledger_is_safe(tmp_path):
     board = score(load_assessments([tmp_path / "nope.jsonl"])).view()
     assert board["overall"]["assessments"] == 0
     assert board["overall"]["grounding_rate"] == 0.0
+
+
+def test_html_dashboard_is_self_contained_and_shows_the_numbers(tmp_path):
+    path = tmp_path / "s.jsonl"
+    _seed(path)
+    doc = render_html(score(load_assessments([path])))
+    assert doc.startswith("<!doctype html>")
+    # self-contained: no external requests (Artifact CSP + local-open both need this)
+    assert "http://" not in doc and "https://" not in doc
+    assert "src=" not in doc and "@import" not in doc
+    # the headline number and a proposer breakdown are present
+    assert "Honesty track record" in doc
+    assert "model-x" in doc and "model-y" in doc
+    # theme-aware: both media query and data-theme overrides exist
+    assert "prefers-color-scheme:dark" in doc and 'data-theme="dark"' in doc
+
+
+def test_empty_ledger_html_is_safe(tmp_path):
+    doc = render_html(score(load_assessments([tmp_path / "nope.jsonl"])))
+    assert "No assessments recorded yet" in doc
