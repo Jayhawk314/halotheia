@@ -1,0 +1,102 @@
+{
+ "_provenance": "real verified edges from KOMPOSOS-IV-PHARM action_verified_provenance.json",
+ "_note": "Each edge is PMID-grounded. Loaded into a Category; the court judges repurposing hypotheses for mechanistic coherence.",
+ "edges": [
+  {
+   "source": "BRAF",
+   "relation": "associated_with",
+   "target": "Colorectal_Cancer",
+   "pmid": "42200009"
+  },
+  {
+   "source": "EGFR",
+   "relation": "associated_with",
+   "target": "Colorectal_Cancer",
+   "pmid": "42194940"
+  },
+  {
+   "source": "BRAF",
+   "relation": "driver_of",
+   "target": "Melanoma",
+   "pmid": "42126185"
+  },
+  {
+   "source": "Metformin",
+   "relation": "indirect_inhibitor",
+   "target": "AKT1",
+   "pmid": "34335983"
+  },
+  {
+   "source": "Afatinib",
+   "relation": "inhibits",
+   "target": "EGFR",
+   "pmid": "42151084"
+  },
+  {
+   "source": "Dabrafenib",
+   "relation": "inhibits",
+   "target": "BRAF",
+   "pmid": "42143022"
+  },
+  {
+   "source": "Afatinib",
+   "relation": "treats",
+   "target": "NSCLC",
+   "pmid": "42158804"
+  },
+  {
+   "source": "Dabrafenib",
+   "relation": "treats",
+   "target": "Melanoma",
+   "pmid": "42195328"
+  },
+  {
+   "source": "AKT1",
+   "relation": "associated_with",
+   "target": "Pancreatic_Cancer",
+   "pmid": "42094816"
+  },
+  {
+   "source": "AKT1",
+   "relation": "associated_with",
+   "target": "Ovarian_Cancer",
+   "pmid": "41930148"
+  },
+  {
+   "source": "AKT1",
+   "relation": "associated_with",
+   "target": "Colorectal_Cancer",
+   "pmid": "42094816"
+  },
+  {
+   "source": "AKT1",
+   "relation": "associated_with",
+   "target": "GIST",
+   "pmid": "16707477"
+  },
+  {
+   "source": "AKT1",
+   "relation": "associated_with",
+   "target": "HCC",
+   "pmid": "42094816"
+  },
+  {
+   "source": "EGFR",
+   "relation": "associated_with",
+   "target": "CML",
+   "pmid": "42121049"
+  },
+  {
+   "source": "BRAF",
+   "relation": "associated_with",
+   "target": "GIST",
+   "pmid": "42019486"
+  },
+  {
+   "source": "BRAF",
+   "relation": "associated_with",
+   "target": "Ovarian_Cancer",
+   "pmid": "41646943"
+  }
+ ]
+}
