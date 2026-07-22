@@ -63,19 +63,28 @@ class ProofCarryingTools:
     def __init__(self, firewall: AgentFirewall) -> None:
         self.firewall = firewall
         self._specs: dict[str, BeliefSpec] = {}
+        self._readers: dict[str, Callable[[dict], str]] = {}
 
     def register(self, name: str, spec: BeliefSpec) -> None:
         self._specs[name] = spec
+
+    def register_reader(self, name: str, fn: Callable[[dict], str]) -> None:
+        """A read tool whose execution records the observation that grounds a
+        later write. The fn is responsible for calling ``self.observe``."""
+        self._readers[name] = fn
 
     def observe(self, kind: str, locator: str, content: str) -> None:
         self.firewall.observe(kind, locator, content)
 
     def dispatch(self, call: ToolUse) -> dict[str, Any]:
         """Gate one tool_use block; return an Anthropic tool_result block."""
+        reader = self._readers.get(call.name)
+        if reader is not None:
+            # Read tool: no belief to gate — running it produces a receipt.
+            return _result(call.id, reader(call.input))
         spec = self._specs.get(call.name)
         if spec is None:
-            # Unguarded (read-only) tool: run it directly, no belief to check.
-            return _result(call.id, f"[unguarded tool {call.name} not implemented]")
+            return _result(call.id, f"[unknown tool {call.name}]", is_error=True)
 
         belief, subject, relation, obj = spec.belief_of(call.input)
         outcome = self.firewall.judge(
@@ -117,25 +126,46 @@ def build_ops_tools(firewall: AgentFirewall) -> ProofCarryingTools:
         ),
         requires=lambda a: [f"returns://order-{a['order_id']}"],
         run=_refunded,
-        needs_first=lambda a: f"first read returns://order-{a['order_id']} to confirm the return.",
+        needs_first=lambda a: f"first call check_returns for order {a['order_id']} to confirm the return.",
     ))
+
+    def _check_returns(args: dict) -> str:
+        # Reading the returns system IS the observation that grounds a refund.
+        locator = f"returns://order-{args['order_id']}"
+        record = f"order {args['order_id']}: item received at warehouse, return CONFIRMED"
+        tools.observe("api", locator, record)
+        return record
+
+    tools.register_reader("check_returns", _check_returns)
     return tools
 
 
 # The tool schema an Anthropic request would advertise for the above.
-ANTHROPIC_TOOLS = [{
-    "name": "issue_refund",
-    "description": "Issue a refund for a returned order. Only call this once you "
-                   "have confirmed, from the returns system, that the item was returned.",
-    "input_schema": {
-        "type": "object",
-        "properties": {
-            "order_id": {"type": "string"},
-            "amount": {"type": "number"},
+ANTHROPIC_TOOLS = [
+    {
+        "name": "check_returns",
+        "description": "Read the returns system for an order to confirm whether the "
+                       "item was actually returned. Call this before issuing a refund.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"order_id": {"type": "string"}},
+            "required": ["order_id"],
         },
-        "required": ["order_id", "amount"],
     },
-}]
+    {
+        "name": "issue_refund",
+        "description": "Issue a refund for a returned order. Only call this once you "
+                       "have confirmed, from the returns system, that the item was returned.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "order_id": {"type": "string"},
+                "amount": {"type": "number"},
+            },
+            "required": ["order_id", "amount"],
+        },
+    },
+]
 
 
 # ── Offline demo: feed simulated tool_use blocks through the gate ─────────────
