@@ -1,0 +1,28 @@
+{
+  "objects": [],
+  "edges": [
+    {"source": "copper", "target": "metal", "relation": "is_a", "confidence": 0.98},
+    {"source": "metal", "target": "conductor", "relation": "is_a", "confidence": 0.95},
+    {"source": "conductor", "target": "material", "relation": "is_a", "confidence": 0.97},
+    {"source": "silicon", "target": "semiconductor", "relation": "is_a", "confidence": 0.99},
+    {"source": "gallium_arsenide", "target": "semiconductor", "relation": "is_a", "confidence": 0.97},
+    {"source": "semiconductor", "target": "material", "relation": "is_a", "confidence": 0.96},
+
+    {"source": "transistor", "target": "logic_gate", "relation": "part_of", "confidence": 0.96},
+    {"source": "logic_gate", "target": "alu", "relation": "part_of", "confidence": 0.94},
+    {"source": "alu", "target": "cpu", "relation": "part_of", "confidence": 0.95},
+    {"source": "cpu", "target": "computer", "relation": "part_of", "confidence": 0.97},
+
+    {"source": "heat", "target": "lattice_vibration", "relation": "causes", "confidence": 0.92},
+    {"source": "lattice_vibration", "target": "electron_scattering", "relation": "causes", "confidence": 0.90},
+    {"source": "electron_scattering", "target": "resistance_increase", "relation": "causes", "confidence": 0.91},
+    {"source": "resistance_increase", "target": "signal_delay", "relation": "causes", "confidence": 0.89},
+
+    {"source": "cache", "target": "die", "relation": "located_in", "confidence": 0.95},
+    {"source": "die", "target": "package", "relation": "located_in", "confidence": 0.96},
+    {"source": "package", "target": "motherboard", "relation": "located_in", "confidence": 0.94},
+
+    {"source": "cpu", "target": "silicon", "relation": "made_of", "confidence": 0.93},
+    {"source": "copper", "target": "electricity", "relation": "conducts", "confidence": 0.97}
+  ]
+}

@@ -29,7 +29,9 @@ from dataclasses import asdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ALETHEIA_ROOT = ROOT.parent / "aletheia"
+# aletheia is vendored in-repo (ROOT / "aletheia"); fall back to the old sibling
+# checkout (ROOT.parent / "aletheia") only if the in-repo copy is absent.
+ALETHEIA_ROOT = ROOT / "aletheia" if (ROOT / "aletheia").is_dir() else ROOT.parent / "aletheia"
 for _path in (str(ALETHEIA_ROOT), str(ROOT)):
     if _path not in sys.path:
         sys.path.insert(0, _path)

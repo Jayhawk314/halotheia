@@ -1,0 +1,61 @@
+CERTIFICATE OF CITATION VERIFICATION
+prepared by aletheia-law v0.1 (free, open, deterministic)
+
+Document:  mata_brief_only.txt
+           sha256:c15e7b32bc936582749ac2d2d60da71f5b79b3483120272946314c937069e109
+Checked:   2026-07-18T04:56:28+00:00 against CourtListener (Free Law Project)
+
+AUTHORITIES
+  [    VERIFIED] Ashcroft v. Iqbal, 556 U.S. 662
+                 resolves to: Ashcroft v. Iqbal (2009-05-18) https://www.courtlistener.com/opinion/145875/ashcroft-v-iqbal/
+                 [quote OK] "threadbare recitals of the elements..." — quote appears in the opinion text
+  [    VERIFIED] Doe v. United States, 419 F.3d 1058
+                 resolves to: Doe v. United States (2005-08-18) https://www.courtlistener.com/opinion/791562/doe-v-united-states/ (3 results; using the first)
+  [NOT ASSESSED] Shaboon v. Egyptair, 2013 IL App (1st) 1
+                 !! citation resolves to a DIFFERENT case: Brannen v. Seifert (2013-11-19)
+  [NOT ASSESSED] Peterson v. Iran Air, 905 F. Supp. 2d 121
+                 !! citation resolves to a DIFFERENT case: United States of America v. Iss Marine Services, Inc. (2012-11-21)
+  [NOT ASSESSED] Ehrlich v. American Airlines Inc., 360 N.J. Super. 360
+                 !! citation resolves to a DIFFERENT case: State v. Nevius (2012-06-18)
+  [NOT ASSESSED] Martinez v. Delta Airlines Inc., 2019 WL 4639462
+                 no opinion found under this citation
+  [NOT ASSESSED] (case name not parseable in document), 2017 WL 2418825
+                 no opinion found under this citation
+  [NOT ASSESSED] Varghese v. China Southern Airlines Co. Ltd., 925 F.3d 1339
+                 no opinion found under this citation
+  [NOT ASSESSED] (case name not parseable in document), 391 U.S. 593
+                 ?? resolution UNCONFIRMED — database returns Securities & Exchange Commission v. Capital Growth Co., S.A. (1974-12-31); 4 results; using the first; name agreement could not be checked — confirm manually
+  [NOT ASSESSED] Zicherman v. Korean Air Lines Co., Ltd., 516 F.3d 1237
+                 no opinion found under this citation
+  [NOT ASSESSED] Ltd. v. Tseng., 525 U.S. 155
+                 !! citation resolves to a DIFFERENT case: Love v. Connor (2007-11-30)
+  [NOT ASSESSED] (case name not parseable in document), 119 S. Ct. 662
+                 ?? resolution UNCONFIRMED — database returns Lopez-Mata v. United States (1999-04-26); 6 results; using the first; name agreement could not be checked — confirm manually
+  [NOT ASSESSED] Miller v. United Airlines Inc., 174 F.3d 366
+                 !! citation resolves to a DIFFERENT case: Dickey v. United States of America (2016-03-30)
+  [NOT ASSESSED] (case name not parseable in document), 821 F.2d 1147
+                 ?? resolution UNCONFIRMED — database returns In Re Benny (1988-03-28); 3 results; using the first; name agreement could not be checked — confirm manually
+
+SUMMARY
+      VERIFIED: 2
+  NOT ASSESSED: 12
+
+STANDING OF THE DOCUMENT AS A WHOLE: NOT ASSESSED
+  Not assessed — depends on something that was never opened or run in this session. Confidence: 0. Weakest premise(s): (composite of cl-afa96d91a571), (composite of cl-420c9b18cc9d), (composite of cl-fb07fc0f6c84), (composite of cl-b73eb1c8de21), (composite of cl-ae91e84db552), (composite of cl-6afb455c84ec), (composite of cl-ed3f1a3dcdb0), (composite of cl-6fe6e2d95d6f), (composite of cl-bcf76f7175e4), (composite of cl-af69700ee11c), (composite of cl-82b768c514f9), (composite of cl-082ccb410bfc).
+
+SCOPE AND LIMITS OF THIS CERTIFICATE
+This certificate is produced by a deterministic checker; no generative model takes
+part in any verification step. It certifies, for each authority listed, ONLY:
+  (a) whether an opinion exists in the CourtListener database (Free Law Project)
+      under the citation given, and whether its case name agrees with the name used
+      in the document; and
+  (b) where opinion text was retrieved, whether quoted passages appear in that text.
+It does NOT certify that any authority supports the proposition for which it is
+cited, that it remains good law, or anything about sources outside the database
+searched. NOT ASSESSED means "could not be verified as cited here", which includes
+database coverage gaps; it is a demand for human attention, not a finding of
+nonexistence. Reading the law remains the filer's professional responsibility.
+
+LEDGER (tamper-evident, hash-chained; every event above is reproducible)
+  file: C:\Users\JAMES\github\aletheia\examples\data\mata_citecert.jsonl   events: 38
+  chain head: 46e26012451ab1d26fafd6a146c7280323e22299f4bc15cc8107c261ce5d7490

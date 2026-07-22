@@ -1,0 +1,26 @@
+{
+  "schema": "noesis-independent-validation-manifest-v1",
+  "author": "REPLACE: independent case designer name or organization",
+  "authored_at": "REPLACE: ISO-8601 timestamp when cases were sealed",
+  "engagement": "REPLACE: engagement/company identifier being validated",
+  "blind_ack": false,
+  "detector_fingerprint_ack": "BLIND",
+  "manifest_hash": "REPLACE: run python -m noesis.audit.validation --seal-manifest PATH after completing this file",
+  "notes": "Set blind_ack to true only if you did NOT tune these cases to detector internals. Put the frozen detector fingerprint in detector_fingerprint_ack, or leave 'BLIND' if you never saw the detector. Seal this file, then publish or sign its hash through an independent channel. The detector owner must not edit this file.",
+  "conditions": [
+    {
+      "id": "EX-ANOMALY-1",
+      "expected": "anomaly",
+      "tokens": ["<record id that must appear in a finding for this to count as detected>"],
+      "pattern": "short_slug",
+      "description": "What the injected/known anomaly is."
+    },
+    {
+      "id": "EX-CONTROL-1",
+      "expected": "control",
+      "tokens": ["<record id of a legitimate look-alike that must NOT be flagged>"],
+      "pattern": "short_slug",
+      "description": "A legitimate transaction that resembles the anomaly but is proper."
+    }
+  ]
+}

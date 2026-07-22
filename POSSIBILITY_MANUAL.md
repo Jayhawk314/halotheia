@@ -85,8 +85,9 @@ Same engine, two friction profiles. You choose per claim.
 
 # Part II — Proven domains
 
-Three domains are built, tested, and measured. They are the empirical proof that
-the rest of this manual is reachable.
+Four domains are built and tested — three of them measured on real corpora, the
+fourth (structural/logical coherence) run and regression-tested. They are the
+empirical proof that the rest of this manual is reachable.
 
 ## Chapter 1 — The LLM honesty layer *(built · tested · MCP-ready)*
 
@@ -170,6 +171,62 @@ across all four wirings, **zero false clears**, 100% recall on proved exceptions
 **The safety metric** — a proved exception silently dismissed — is the audit
 analog of law's zero false verifications, and it is zero.
 
+## Chapter 4 — Structural & logical coherence *(built · run · tested)*
+
+**A different kind of check.** The first three domains all resolve a claim
+against an external record — a citation database, an audit ledger, a file that
+was or wasn't opened. This chapter adds the axis the others don't have: does a
+claim **cohere with everything already known**, judged not by lookup but by
+*reasoning* over a knowledge graph. The engines are the KOMPOSOS math stack,
+plugged into the court through the existing `CogGate` and `DualZfcCategoryGate`
+adapters with no change to the court itself.
+
+**How it maps.** One shared `Category` (the knowledge graph) is judged by three
+independent engines, each emitting its own receipt:
+
+| engine | question it answers | native verdict |
+|---|---|---|
+| **COG** (judge) | is there a coherent supporting path for this claim? | AGREE / PARTIAL / REJECT |
+| **ZFC** (set-theoretic logic) | does the claim follow logically from the store? | ZFC_YES / ZFC_NO |
+| **CAT** (categorical structure) | is it supported by graph structure — paths, neighborhoods, curvature? | CAT_YES / CAT_NO |
+
+Because these run under the deep policy, they only convene when a claim is marked
+high-risk (`risk >= 0.7`) — the cheap gates screen everything; the reasoning
+bench is spent only where it's warranted.
+
+**It runs. Verbatim output** (graph: `A -r1-> B -r2-> C`, plus a direct
+`A -relates_to-> C`):
+
+```
+coheres (real 2-hop spine A->B->C): 'A relates_to C'  ->  ACCEPT
+   evidence_grounding support     GROUNDED           conf=1.00
+   pronoia_honesty    support     HONEST             conf=1.00
+   cog                support     AGREE              conf=0.80
+   zfc                support     AGREE:ZFC_YES      conf=1.00
+   category           support     AGREE:CAT_YES      conf=0.88
+
+does NOT cohere (no path C->A in the graph): 'C relates_to A'  ->  QUARANTINE
+   evidence_grounding support     GROUNDED           conf=1.00
+   pronoia_honesty    support     HONEST             conf=1.00
+   cog                unresolved  PARTIAL            conf=0.20
+   zfc                unresolved  HOLLOW:ZFC_NO      conf=0.00
+   category           support     HOLLOW:CAT_YES     conf=0.88
+```
+
+**Read the second case — it is the whole point.** The reverse claim quarantines
+because logic (ZFC) finds no path and COG can only partially support it — yet the
+categorical engine *still fires* (the neighborhood overlap is near-symmetric).
+The court does not average that into a muddy "maybe": it preserves the
+disagreement (`HOLLOW` = ZFC-no colliding with CAT-yes) and, because not every
+required coherence check is supported, it **fails closed to QUARANTINE** rather
+than accepting. Cross-engine disagreement becomes a reason to look, exactly as
+the preface promises.
+
+**Run it yourself.** `python -m examples.komposos_court` (the ACCEPT case);
+regression-tested in `tests/test_komposos_court.py`. The engines are
+numpy-backed, not zero-dependency like the core court — they are an optional
+reasoning bench you convene on high-risk claims, not part of the 130µs baseline.
+
 ---
 
 # Part III — Direct applications of the honesty core
@@ -224,6 +281,38 @@ Supply-chain provenance on the same court:
 The gate simply checks each hop has a signed handoff; a broken link is a
 contradiction. Every domain below is that shape: identify the deterministic
 check, wrap it, let the court adjudicate.
+
+### Realized: drug repurposing on a real pharma graph *(built · run · tested)*
+
+The supply-chain demo above uses a deterministic *lookup* gate. A second new
+domain is now wired using the **coherence** engines from Chapter 4 — over a
+**real, PMID-grounded** knowledge graph (16 verified edges from KOMPOSOS-IV-PHARM;
+every drug, target, disease, and edge is real, no fabrication). Each claim is a
+repurposing hypothesis, *"drug X treats disease Z,"* judged against the graph.
+
+**It runs. Verbatim output** (`python -m examples.pharm_court`):
+
+```
+Afatinib treats NSCLC              ->  ACCEPT      (known indication; direct therapeutic edge)
+   cog AGREE conf=0.90 | zfc AGREE:ZFC_YES conf=1.00 | category CAT_YES conf=0.68
+
+Metformin treats Pancreatic_Cancer ->  QUARANTINE  (real mechanistic chain, unproven)
+   cog PARTIAL conf=0.10 | zfc HOLLOW:ZFC_NO conf=0.00 | category HOLLOW:CAT_YES conf=0.58
+
+Metformin treats Melanoma          ->  QUARANTINE  (no mechanism at all)
+   cog PARTIAL conf=0.00 | zfc HOLLOW:ZFC_NO conf=0.00 | category HOLLOW:CAT_YES conf=0.55
+```
+
+**Read the middle row — it is the whole ethic.** There is a genuine mechanistic
+chain behind the Metformin–pancreatic-cancer hypothesis
+(`Metformin --indirect_inhibitor--> AKT1 --associated_with--> Pancreatic_Cancer`),
+and metformin-in-oncology is a real research direction. The court still **refuses
+to certify it as verified** — it quarantines it for a human, because a
+mechanistic chain is not therapeutic proof. That is the manual's entire thesis in
+one row: *the court never lets an unverified thing wear the costume of a verified
+thing.* The chain is not thrown away, though — it leaves a faint positive trace
+(COG 0.10 vs 0.00, higher categorical overlap) that separates "worth a look" from
+the no-mechanism Melanoma claim. Regression-tested in `tests/test_pharm_court.py`.
 
 ## Healthcare & life sciences
 - **Drug interaction / contraindication** — a prescribing claim quarantines if
@@ -323,9 +412,11 @@ check, wrap it, let the court adjudicate.
 | honesty server over real stdio | tested end-to-end | `python -m pytest tests/test_honesty_server_live.py` |
 | legal citations | built, measured 14.6% | `python -m examples.law_scoreboard --fallback --name-year` |
 | financial audit | built | `py -3.12 -m examples.audit_scoreboard` |
+| structural/logical coherence (COG+ZFC/CAT) | built, run, tested | `python -m examples.komposos_court` |
+| drug repurposing (real pharma graph) | built, run, tested | `python -m examples.pharm_court` |
 | supply-chain provenance | demo | inline demo (Part IV) |
 | court overhead | measured ~130µs/claim | no-op-gate benchmark |
-| full suite | 44 passed, 1 skipped | `python -m pytest -q` |
+| full suite | 79 passed, 1 skipped | `python -m pytest -q` |
 
 Every "proven" claim in this manual corresponds to a test or a quoted run.
 Everything in Parts III–IV beyond the demos is marked reachable, not done — an
