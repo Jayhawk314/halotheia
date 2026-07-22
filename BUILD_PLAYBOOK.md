@@ -312,9 +312,12 @@ All **shape 6**, and demoed.
 - **Compliance-grade audit-trail service.** The hash-chained ledger *is* the
   product. *Build:* `AletheiaAuditSink` + a read API over the ledger. *Status:*
   sink built; ledger tamper-test passes.
-- **Domain-verification kit.** Package the recipe: a `Gate` base + the seven shape
-  skeletons + the scoreboard harness. *Build:* extract `law_gates`/`audit_gates`/
-  `domain_demos` into a template. *Status:* **SPECIFIED** (all parts exist).
+- **Domain-verification kit.** `halotheia/kit.py`: a `gate(name, capability,
+  check)` factory that removes all receipt boilerplate, the shape skeletons as
+  check-factories (`membership_check`, `attribution_check`, `rule_check`,
+  `custody_check`, `pairwise_safety_check`), and `court()` / `tally()` harness. A
+  new domain is a check function. *Status:* **TESTED** — `examples/kit_quickstart.py`
+  stands up two fresh domains in ~4 lines each; `python -m pytest tests/test_kit.py`.
 - **Disagreement engine.** Council wiring + fusion (shape 7), surfacing conflict
   rather than resolving it. *Build:* expose the receipt-level disagreement + the
   Dempster–Shafer belief/plausibility/conflict numbers. *Status:* fusion built in
@@ -351,7 +354,8 @@ in this repo are the proof that the fifty in this book are reachable.
 | drug interaction (5) | tested, demo | `python -m examples.domain_demos` |
 | CI/CD gate (1) | tested, demo | `python -m examples.domain_demos` |
 | supply-chain provenance (6) | tested, demo | inline (Possibility Manual Part IV) |
-| full suite | 50 passed, 1 skipped | `python -m pytest -q` |
+| the kit (new domain in ~4 lines) | tested | `python -m examples.kit_quickstart` |
+| full suite | passing | `python -m pytest -q` |
 
 Every **TESTED** line above corresponds to a passing test or a quoted run. Every
 **SPECIFIED** line is one gate away, on a shape that is already proven.
