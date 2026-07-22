@@ -77,6 +77,25 @@ money or regulatory exposure:
 3. **Regulated-industry copilots that write** (healthcare, insurance, finance) —
    the tamper-evident trail is compliance evidence (the second revenue path).
 
+## Two judges: grounding and coherence
+
+The firewall ships with two interchangeable judges behind the same
+AUTHORIZE / HOLD / BLOCK verdict, so you pay for reasoning only where it earns it:
+
+| Judge | Question | Engine | Cost |
+|---|---|---|---|
+| **Grounding** (`halotheia.firewall`, the hook) | *Did you actually observe this?* | deterministic honesty core | ~130µs, no deps |
+| **Coherence** (`halotheia.coherence_firewall`) | *Does this belief cohere with the verified knowledge graph?* | real **COG + ZFC/CAT** dual engine | heavier, numpy |
+
+The grounding judge is the plan-native, zero-token slice (a file-read check).
+The **coherence judge is where the KOMPOSOS math earns its place in the product**:
+it routes an agent's belief through the real COG judge and the ZFC/CAT dual
+engine against a knowledge graph, authorizing only when both back it — proven in
+`examples/coherence_firewall_demo.py` (a logistics agent's fulfillment belief
+AUTHORIZED when a route supports it, HELD when none does) and
+`tests/test_coherence_firewall.py`. This is the bridge that makes the money
+product and the math one system, not two.
+
 ## Monetization
 
 - **Land:** per-agent / per-action metered gate (the epistemic firewall SDK).
