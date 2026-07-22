@@ -87,11 +87,24 @@ money or regulatory exposure:
 
 ## Path from what's built
 
-The engine exists. `halotheia.honesty` already does belief-grounding + conflict
-detection + the tamper-evident ledger; `examples/agent_firewall.py` is the thin
-action-gating layer (~120 lines). To a shippable MVP:
+The engine exists and the firewall is now a first-class package module:
+`halotheia.firewall` (`AgentFirewall` / `ActionOutcome`) over the
+`halotheia.honesty` core (belief-grounding + conflict detection + tamper-evident
+ledger). Two things are already built and tested:
 
-1. Framework adapters (LangChain / LlamaIndex / OpenAI + Anthropic tool loops) so
-   the gate wraps real tool calls.
+- `examples/agent_firewall.py` — the worked customer-ops scenario (HOLD / AUTHORIZE / BLOCK).
+- `examples/agent_tool_loop.py` — **the first framework adapter**: "proof-carrying
+  tool calls." `ProofCarryingTools.dispatch()` gates any Anthropic-shaped
+  `tool_use` block and returns a `tool_result` (a refused write comes back as an
+  `is_error` result telling the model what to verify first, so the agent
+  self-corrects). Includes a real Anthropic manual tool loop (`run_with_claude`,
+  model `claude-opus-4-8`, `--live`); runs offline by default. Tested in
+  `tests/test_agent_tool_loop.py`.
+
+To a shippable MVP from here:
+
+1. More framework adapters (LangChain / LlamaIndex / OpenAI tool loops) reusing
+   the same `ProofCarryingTools` dispatch seam.
 2. A hosted ledger + a review queue for HOLD escalations.
-3. Domain packs: map an agent's write-actions to the beliefs they require.
+3. Domain packs: map an agent's write-actions to the beliefs they require
+   (the `BeliefSpec` registry pattern).

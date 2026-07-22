@@ -1,21 +1,18 @@
-"""The epistemic firewall for autonomous agents.
+"""The epistemic firewall for autonomous agents — a worked scenario.
 
 Every guardrail on the market today answers one question: *is this action
 permitted?* — budget caps, tool-eligibility, permission policy. None of them
 check the **belief the action rests on**. A budget cap will happily let an agent
 that is *allowed* to issue refunds issue one for a return that never happened.
 
-This firewall gates the **action on its belief**. Before an agent acts, the
-belief behind the action must clear the court:
+This runs a customer-ops agent through the firewall (``halotheia.firewall``):
 
   * grounded in a real access/execution receipt        -> AUTHORIZE the action
   * asserted but never actually verified (HOLLOW)       -> HOLD for a human
   * contradicts something already established as true    -> BLOCK the action
 
-The judge is deterministic (never another LLM), and every decision is sealed into
-a hash-chained, tamper-evident ledger — the record you need the day an agent's
-action is disputed. It is built directly on the honesty core (`halotheia.honesty`);
-this file is only the thin action-gating layer over it.
+The judge is deterministic (never another LLM), and every decision is sealed
+into a hash-chained, tamper-evident ledger.
 
 Run it:
 
@@ -25,7 +22,6 @@ Run it:
 from __future__ import annotations
 
 import sys
-from enum import Enum
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -33,49 +29,18 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from halotheia.contracts import DecisionState
-from halotheia.honesty import HonestySession
+from halotheia.firewall import ActionOutcome
+from halotheia.firewall import AgentFirewall as _AgentFirewall
 
 
-class ActionOutcome(Enum):
-    AUTHORIZE = "AUTHORIZE"   # belief verified — the action may proceed
-    HOLD = "HOLD"             # belief unverified — escalate to a human
-    BLOCK = "BLOCK"           # belief contradicts known state — refuse
+class AgentFirewall(_AgentFirewall):
+    """The package firewall plus a narrated ``gate`` for the demo/tests."""
 
-
-_MAP = {
-    DecisionState.ACCEPT: ActionOutcome.AUTHORIZE,
-    DecisionState.QUARANTINE: ActionOutcome.HOLD,
-    DecisionState.REJECT: ActionOutcome.BLOCK,
-}
-
-
-class AgentFirewall:
-    """Wraps a HonestySession so an *action* is gated on its *belief*."""
-
-    def __init__(self, ledger_path: str | None = None) -> None:
-        self.session = HonestySession(ledger_path=ledger_path)
-
-    def observe(self, kind: str, locator: str, content: str) -> None:
-        """The agent actually checked something — record the execution receipt."""
-        self.session.record_access(kind, locator, content)
-
-    def gate(
-        self, action: str, belief: str, *,
-        subject: str, relation: str, obj: str,
-        refers_to=(), commit_on_authorize: bool = True,
-    ) -> ActionOutcome:
-        """Judge the belief behind `action`; authorize / hold / block accordingly."""
-        decision = self.session.assess(
-            belief, subject=subject, relation=relation, obj=obj,
-            refers_to=refers_to, proposer="ops-agent",
-        )
-        outcome = _MAP[decision.state]
-        if outcome is ActionOutcome.AUTHORIZE and commit_on_authorize:
-            # The verified belief becomes durable state, so a *later* action that
-            # contradicts it is caught as a conflict.
-            self.session.commit(decision)
-        verdicts = {r.capability.value: r.native_verdict for r in decision.receipts}
+    def gate(self, action: str, belief: str, **kwargs) -> ActionOutcome:
+        outcome = self.judge(belief, **kwargs)
+        assessment = next(e for e in reversed(self.session.state.ledger)
+                          if e.get("type") == "assessment")
+        verdicts = assessment.get("verdicts", {})
         print(f"AGENT WANTS TO: {action}")
         print(f"   belief   : \"{belief}\"")
         print(f"   court    : {verdicts}")
@@ -122,7 +87,7 @@ def main() -> None:
             refers_to=("payments://order-4471",),
         )
 
-        print(f"tamper-evident authorization ledger intact: {fw.session.ledger_ok()}")
+        print(f"tamper-evident authorization ledger intact: {fw.ledger_ok()}")
         print(f"ledger entries sealed: {len(fw.session.state.ledger)}")
 
 
