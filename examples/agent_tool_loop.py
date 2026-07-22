@@ -147,6 +147,25 @@ class _FakeToolUse:
     input: dict
 
 
+def normalize_openai(tool_call: Any) -> _FakeToolUse:
+    """Adapt an OpenAI-/LangChain-style function-call into a dispatchable ToolUse.
+
+    That convention (also what LangChain and most agent frameworks emit) shapes a
+    call as ``{"id", "function": {"name", "arguments": <JSON string>}}``. This is
+    a wire-shape adapter only — no OpenAI SDK, no API calls — so the same
+    firewall dispatch seam serves any framework, not just Anthropic tool blocks.
+    """
+    import json
+
+    get = tool_call.get if isinstance(tool_call, dict) else lambda k: getattr(tool_call, k)
+    fn = get("function")
+    fn_get = fn.get if isinstance(fn, dict) else lambda k: getattr(fn, k)
+    args = fn_get("arguments")
+    if isinstance(args, str):
+        args = json.loads(args)
+    return _FakeToolUse(get("id"), fn_get("name"), args)
+
+
 def _demo_offline() -> None:
     with TemporaryDirectory() as tmp:
         fw = AgentFirewall(ledger_path=f"{tmp}/agent.jsonl")

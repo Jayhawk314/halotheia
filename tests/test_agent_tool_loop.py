@@ -55,6 +55,27 @@ def test_verified_write_executes(tmp_path):
     assert "refund of $500 issued on order 4471" in result["content"]
 
 
+def test_openai_style_tool_call_is_gated_the_same_way(tmp_path):
+    fw = AgentFirewall(ledger_path=str(tmp_path / "a.jsonl"))
+    tools = _ex.build_ops_tools(fw)
+
+    # An OpenAI-/LangChain-shaped call (arguments as a JSON string).
+    openai_call = {
+        "id": "call_1",
+        "type": "function",
+        "function": {"name": "issue_refund",
+                     "arguments": '{"order_id": "4471", "amount": 500}'},
+    }
+    normalized = _ex.normalize_openai(openai_call)
+
+    # Same firewall verdict as the Anthropic-shaped path: HOLD before verifying...
+    unverified = tools.dispatch(normalized)
+    assert unverified.get("is_error") is True and "HOLD" in unverified["content"]
+    # ...AUTHORIZE after.
+    tools.observe("api", "returns://order-4471", "return CONFIRMED")
+    assert "refund of $500 issued" in tools.dispatch(normalized)["content"]
+
+
 def test_belief_conflicting_with_known_state_is_blocked(tmp_path):
     fw = AgentFirewall(ledger_path=str(tmp_path / "a.jsonl"))
     tools = _ex.build_ops_tools(fw)
