@@ -159,27 +159,23 @@ sort.
 
 ## Physical repository rule
 
-Copied snapshots were verified redundant against their authoritative homes and
-removed: the `cog` / `pronoia` / `optimus_core.py` / `aletheia-base` /
-`noesis -base` trees on 2026-07-19, and the vendored `KOMPOSOS-V-base` (which was
-byte-identical to the sibling) on 2026-07-21. halotheia is a **hub**: it refers
-to each engine, it does not contain it. The authoritative homes are:
+The copied snapshots (root-level `cog`, `pronoia`, `optimus_core.py`, and the
+`aletheia-base` / `noesis -base` trees) were verified redundant against their
+authoritative homes and removed on 2026-07-19. The authoritative homes are:
 
-- `C:\Users\JAMES\github\KOMPOSOS-V-base` (sibling): Category, COG, OPTIMUS,
-  ZFC/CAT, and the math engines — currently dormant (no halotheia code imports
-  it; the `CogGate` / `DualZfcCategoryGate` adapters are shells);
-- `operadum` (in-repo, load-bearing): OPERADUM/WRIGHT, domain contracts, and
-  PRONOIA — install with `pip install -e .\operadum`, which exposes the real
-  `pronoia` package (used by the honesty-gate adapter test);
-- `C:\Users\JAMES\github\aletheia` (live sibling): ledger/notary + law vertical —
-  install with `pip install -e ..\aletheia` (it now ships a `pyproject.toml`);
-- `C:\Users\JAMES\github\noesi-cpa` (live sibling): the audit organism (Apollo +
-  the Rockwood AP-structural corpus);
-- `halotheia`: the court — contracts, wirings, policy, the honesty layer, the
-  kit, engine adapters, and benchmarks only. Zero external dependencies.
+- `KOMPOSOS-V-base` (in-repo): Category, COG, OPTIMUS, ZFC/CAT, and the math
+  engines;
+- `operadum` (in-repo): OPERADUM/WRIGHT, domain contracts, and PRONOIA —
+  install with `pip install -e .\operadum`, which exposes the real `pronoia`
+  package;
+- `C:\Users\JAMES\github\aletheia` (live sibling): ledger/notary, now with
+  receipts v2, the MCP server, and the law vertical;
+- `C:\Users\JAMES\github\noesi-cpa` (live sibling): the audit organism that
+  superseded the old `noesis -base` snapshot;
+- `halotheia`: contracts, experimental wirings, adapters, and benchmarks only.
 
-Use editable installs or explicit adapter construction. Do not vendor copied
-trees or mutate `sys.path` as architecture.
+Use editable installs or explicit adapter construction. Do not add copied
+trees or `sys.path` mutation as architecture.
 
 ## Experiments
 
