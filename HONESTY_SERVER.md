@@ -49,19 +49,29 @@ Two ways to use it, per the usual inline-vs-advisory split:
   belief behind it (`"the payment cleared"`, `"the tests pass"`) assesses to
   `accept`.
 
-## Making access automatic (the strong version)
+## Making access automatic (the strong version — built)
 
-The catch is only as good as the access record. Two levels:
+The catch is only as good as the access record. Two levels, both shipped:
 
-1. **Explicit (works today).** The model calls `record_access` for each real
-   action. Simple, and enough to catch the origin-story failure — a claim about a
-   file with no matching `record_access` is hollow by construction.
-2. **Automatic (the productization step).** Wrap the harness's real tools (Read,
-   Bash, Fetch…) so every tool call *emits an access event by the wrapper itself*
-   — then narration about a tool that was never called renders hollow with no
-   cooperation from the model. aletheia's MCP server already demonstrates this
-   pattern with `--wrap <module>`; porting that wrapper is the next increment for
-   a zero-trust deployment.
+1. **Explicit.** The model calls `record_access` for each real action. Simple, and
+   enough to catch the origin-story failure — a claim about a file with no
+   matching `record_access` is hollow by construction.
+2. **Automatic — `--wrap <module>`.** Re-serve a tools module so every call
+   *emits an access event by the wrapper itself*, keyed by a natural locator
+   (`read_file(path="a.py")` → `file://a.py`, `fetch(url=…)` → `url://…`). The
+   model does its work *through* these tools and its later claims ground with no
+   cooperation; narration about something never fetched renders hollow.
+
+   ```powershell
+   python -m halotheia.honesty_server --wrap examples.sample_tools
+   ```
+
+   Verified end to end over real stdio: with `read_file`/`fetch` wrapped, a claim
+   about a file goes QUARANTINE → ACCEPT only after the model actually calls
+   `read_file`, while a file it never opened stays QUARANTINE — and the model
+   never once calls `record_access`. This is the zero-trust deployment: honest by
+   construction, not by the model choosing to be. Point `--wrap` at your own
+   tools module to cover a real agent's toolset.
 
 ## What it guarantees, and what it doesn't
 

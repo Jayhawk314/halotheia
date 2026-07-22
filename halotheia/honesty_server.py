@@ -20,10 +20,43 @@ this file; only the transport needs `mcp`.
 from __future__ import annotations
 
 import argparse
+import functools
+import importlib
+import inspect
 from pathlib import Path
+from typing import Any, Callable
 
 from .contracts import DecisionState
 from .honesty import HonestySession
+
+# Argument names that name a natural resource, and the locator scheme they map to.
+# A wrapped read_file(path="a.py") then records access to `file://a.py`, so a
+# later claim that refers to `file://a.py` grounds with no cooperation from the
+# model — honest by construction, not by the model choosing to call record_access.
+_LOCATOR_PARAMS: dict[str, str | None] = {
+    "path": "file", "file": "file", "filename": "file", "filepath": "file",
+    "url": "url", "uri": "url", "locator": None,
+}
+
+
+def locator_for(name: str, kwargs: dict[str, Any]) -> str:
+    for param, scheme in _LOCATOR_PARAMS.items():
+        value = kwargs.get(param)
+        if value:
+            return f"{scheme}://{value}" if scheme else str(value)
+    return f"tool://{name}"
+
+
+def recording_wrapper(fn: Callable, session: HonestySession) -> Callable:
+    """Wrap one tool so calling it emits an access event by the wrapper itself,
+    keyed by a natural locator, then returns the real result. The access record
+    is created whether or not the model ever thinks to record it."""
+    @functools.wraps(fn)
+    def wrapped(**kwargs):
+        result = fn(**kwargs)
+        session.record_access("tool_call", locator_for(fn.__name__, kwargs), content=str(result))
+        return result
+    return wrapped
 
 _STANDING = {
     DecisionState.ACCEPT: "grounded — a real access event backs this",
@@ -46,12 +79,17 @@ def decision_payload(decision) -> dict:
     }
 
 
-def build_server(session: HonestySession | None = None):
-    """Construct the MCP server. `mcp` is imported lazily so the core needs none."""
+def build_server(session: HonestySession | None = None, wrap: str | None = None):
+    """Construct the MCP server. `mcp` is imported lazily so the core needs none.
+
+    ``wrap`` is a dotted module path whose public functions are re-served as
+    auto-recording tools (the honest-by-construction path)."""
     from mcp.server.fastmcp import FastMCP
 
     session = session or HonestySession()
     mcp = FastMCP("honesty")
+    if wrap:
+        wrap_module(mcp, session, importlib.import_module(wrap))
 
     @mcp.tool()
     def record_access(kind: str, locator: str, content: str = "") -> dict:
@@ -86,14 +124,33 @@ def build_server(session: HonestySession | None = None):
     return mcp
 
 
+def wrap_module(mcp, session: HonestySession, module) -> list[str]:
+    """Register every public function of a tools module as an auto-recording
+    tool on the server. A model that does its work *through* these tools cannot
+    later claim about something it never actually fetched — the wrapper recorded
+    exactly what was touched."""
+    names: list[str] = []
+    exported = getattr(module, "TOOLS", None)
+    functions = list(exported) if exported else [
+        fn for name, fn in inspect.getmembers(module, inspect.isfunction)
+        if not name.startswith("_") and fn.__module__ == module.__name__
+    ]
+    for fn in functions:
+        mcp.tool(name=fn.__name__)(recording_wrapper(fn, session))
+        names.append(fn.__name__)
+    return names
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="halotheia.honesty_server")
     parser.add_argument("--ledger", type=Path, default=None,
                         help="path to a persistent JSONL ledger (rehydrated on start)")
+    parser.add_argument("--wrap", default=None,
+                        help="dotted module path whose tools are re-served as auto-recording")
     args = parser.parse_args(argv)
     if args.ledger is not None:
         args.ledger.parent.mkdir(parents=True, exist_ok=True)
-    build_server(HonestySession(ledger_path=args.ledger)).run()
+    build_server(HonestySession(ledger_path=args.ledger), wrap=args.wrap).run()
 
 
 if __name__ == "__main__":
