@@ -18,7 +18,9 @@ a receipt you can open. Core is pure stdlib; the MCP wrapper is separate.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from .contracts import (
@@ -43,19 +45,44 @@ _ZERO = "0" * 64
 @dataclass
 class SessionState:
     """The live record a session's gates read. Access events and prior
-    accepted claims; a hash-chained ledger for tamper evidence."""
+    accepted claims; a hash-chained ledger for tamper evidence. When
+    ``ledger_path`` is set the ledger is an append-only JSONL file that the
+    session rehydrates from on load, so standing survives restarts and is
+    auditable after the fact."""
 
     access: dict[str, str] = field(default_factory=dict)          # locator -> content_hash
     decisions: dict[str, DecisionState] = field(default_factory=dict)  # claim_id -> state
     committed: dict[tuple[str, str], tuple[str, str]] = field(default_factory=dict)  # (subj,rel) -> (obj, claim_id)
     ledger: list[dict[str, Any]] = field(default_factory=list)
+    ledger_path: Path | None = None
 
     def _append(self, entry: dict[str, Any]) -> dict[str, Any]:
         prev = self.ledger[-1]["entry_hash"] if self.ledger else _ZERO
         entry = {**entry, "prev_hash": prev}
         entry["entry_hash"] = digest(entry).split(":", 1)[1]
         self.ledger.append(entry)
+        if self.ledger_path is not None:
+            with self.ledger_path.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
         return entry
+
+    def rehydrate(self) -> None:
+        """Rebuild in-memory standing from a persisted ledger."""
+        if self.ledger_path is None or not self.ledger_path.exists():
+            return
+        for line in self.ledger_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            entry = json.loads(line)
+            self.ledger.append(entry)
+            kind = entry.get("type")
+            if kind == "access":
+                self.access[entry["locator"]] = entry.get("content_hash") or _ZERO
+            elif kind == "assessment":
+                self.decisions[entry["claim_id"]] = DecisionState(entry["state"])
+            elif kind == "commit" and entry.get("subject") and entry.get("relation"):
+                self.committed[(entry["subject"], entry["relation"])] = (
+                    entry.get("obj"), entry["claim_id"])
 
 
 class SessionGroundingGate:
@@ -137,8 +164,9 @@ class HonestySession:
     """The public surface: record what was accessed, assess claims, commit the
     accepted ones, read the tamper-evident ledger."""
 
-    def __init__(self) -> None:
-        self.state = SessionState()
+    def __init__(self, ledger_path: str | Path | None = None) -> None:
+        self.state = SessionState(ledger_path=Path(ledger_path) if ledger_path else None)
+        self.state.rehydrate()
         self.lab = WiringLab(
             [SessionGroundingGate(self.state), SessionConsistencyGate(self.state)],
             policy=ConstitutionalPolicy(
@@ -181,7 +209,8 @@ class HonestySession:
         c = decision.claim
         if c.subject and c.relation:
             self.state.committed[(c.subject, c.relation)] = (c.obj, c.id)
-        self.state._append({"type": "commit", "claim_id": c.id})
+        self.state._append({"type": "commit", "claim_id": c.id,
+                            "subject": c.subject, "relation": c.relation, "obj": c.obj})
         return True
 
     def assess_and_commit(self, text: str, **kwargs: Any) -> Decision:

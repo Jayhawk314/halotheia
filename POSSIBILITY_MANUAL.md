@@ -319,7 +319,8 @@ check, wrap it, let the court adjudicate.
 | capability | status | run |
 |---|---|---|
 | LLM honesty core | built, 7 tests | `python -m pytest tests/test_honesty.py` |
-| honesty MCP server | built | `pip install mcp && python -m examples.honesty_mcp_server` |
+| honesty MCP server | shipped · registered · ✔ Connected | `python -m halotheia.honesty_server --ledger sessions/honesty.jsonl` |
+| honesty server over real stdio | tested end-to-end | `python -m pytest tests/test_honesty_server_live.py` |
 | legal citations | built, measured 14.6% | `python -m examples.law_scoreboard --fallback --name-year` |
 | financial audit | built | `py -3.12 -m examples.audit_scoreboard` |
 | supply-chain provenance | demo | inline demo (Part IV) |

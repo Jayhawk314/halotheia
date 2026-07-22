@@ -342,7 +342,7 @@ in this repo are the proof that the fifty in this book are reachable.
 | domain / shape | status | run |
 |---|---|---|
 | LLM honesty (shape 1) | tested, 7 | `python -m pytest tests/test_honesty.py` |
-| honesty MCP server | tested | `python -m examples.honesty_mcp_server` |
+| honesty MCP server | shipped · ✔ Connected | `python -m halotheia.honesty_server --ledger sessions/honesty.jsonl` |
 | legal citations (2,3) | measured 14.6% | `python -m examples.law_scoreboard --fallback --name-year` |
 | financial audit (4,7) | tested | `py -3.12 -m examples.audit_scoreboard` |
 | RAG / attribution (2) | tested, demo | `python -m examples.domain_demos` |

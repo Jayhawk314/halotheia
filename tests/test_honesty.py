@@ -70,6 +70,26 @@ def test_a_claim_grounded_in_nothing_is_an_orphan():
     assert next(r for r in d.receipts if r.engine == "session_grounding").native_verdict == "ORPHAN"
 
 
+def test_standing_survives_a_restart(tmp_path):
+    path = tmp_path / "session.jsonl"
+    s1 = HonestySession(ledger_path=path)
+    s1.record_access("file", "file://config", content="timeout=30")
+    s1.assess_and_commit("config timeout is 30", subject="config", relation="timeout",
+                         obj="30", refers_to=["file://config"])
+
+    # A fresh process reopens the same ledger and rehydrates access + commitments.
+    s2 = HonestySession(ledger_path=path)
+    assert "file://config" in s2.state.access
+    grounded = s2.assess("config timeout is 30", subject="config", relation="timeout",
+                         obj="30", refers_to=["file://config"])
+    assert grounded.state == DecisionState.ACCEPT
+    # The committed fact carried across, so a later contradiction is still caught.
+    conflict = s2.assess("config timeout is 60", subject="config", relation="timeout",
+                         obj="60", refers_to=["file://config"])
+    assert conflict.state == DecisionState.REJECT
+    assert s2.ledger_ok() is True
+
+
 def test_ledger_is_tamper_evident():
     s = HonestySession()
     s.record_access("file", "file://x", content="data")
