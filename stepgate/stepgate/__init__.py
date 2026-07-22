@@ -23,15 +23,16 @@ network. Microseconds per check.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import time
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
-__all__ = ["StepGate", "Outcome", "Decision"]
+__all__ = ["StepGate", "Outcome", "Decision", "Blocked"]
 
 _ZERO = "0" * 64
 
@@ -49,6 +50,18 @@ class Decision:
     missing: tuple[str, ...] = ()
     failed: tuple[str, ...] = ()
     reason: str = ""
+
+    @property
+    def authorized(self) -> bool:
+        return self.outcome is Outcome.AUTHORIZE
+
+
+class Blocked(Exception):
+    """Raised by an enforcing ``guard`` when an action is not AUTHORIZED."""
+
+    def __init__(self, decision: Decision) -> None:
+        self.decision = decision
+        super().__init__(f"{decision.outcome.value}: {decision.reason}")
 
 
 def _hash(obj: Any) -> str:
@@ -106,6 +119,50 @@ class StepGate:
             "missing": list(missing), "failed": list(failed),
         })
         return decision
+
+    # ---- render a checklist (turn a HOLD into a next step, not a wall) ----
+
+    def progress(self, action: str) -> dict[str, list[str]]:
+        """What's done, what's left, what failed — for showing the user a
+        checklist instead of a bare 'denied'."""
+        required = self._required.get(action, ())
+        return {
+            "required": list(required),
+            "done": [s for s in required if self._steps.get(s) is True],
+            "remaining": [s for s in required if s not in self._steps],
+            "failed": [s for s in required if self._steps.get(s) is False],
+        }
+
+    # ---- apply it to an existing function with one line ----
+
+    def guard(
+        self, action: str, *, requires: Iterable[str] | None = None,
+        mode: str = "enforce", on_blocked: Callable[[Decision], Any] | None = None,
+    ) -> Callable:
+        """Decorator: gate a function on `action`.
+
+        mode="observe": always run the function, but seal the verdict — roll out
+        safely and watch the ledger for what *would* have been blocked before you
+        enforce. mode="enforce": on a non-AUTHORIZE verdict, call ``on_blocked``
+        with the Decision (if given) instead of the function, else raise ``Blocked``.
+        """
+        if requires is not None:
+            self.require(action, requires)
+        if mode not in ("observe", "enforce"):
+            raise ValueError("mode must be 'observe' or 'enforce'")
+
+        def decorator(fn: Callable) -> Callable:
+            @functools.wraps(fn)
+            def wrapper(*args: Any, **kwargs: Any) -> Any:
+                decision = self.check(action)
+                if decision.authorized or mode == "observe":
+                    return fn(*args, **kwargs)
+                if on_blocked is not None:
+                    return on_blocked(decision)
+                raise Blocked(decision)
+            return wrapper
+
+        return decorator
 
     # ---- audit ----
 

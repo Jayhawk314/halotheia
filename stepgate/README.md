@@ -54,8 +54,14 @@ python -m pytest -q
 | `.require(action, steps)` | Declare the prerequisite steps for an action (config; re-declare each run). |
 | `.record(step, ok=True, evidence=None)` | Record that a step happened. `ok=False` marks it FAILED. Evidence is hashed into the ledger, not stored. |
 | `.check(action) -> Decision` | Gate the action → `Decision(outcome, missing, failed, reason)`. Sealed into the ledger. |
+| `.guard(action, requires=, mode=, on_blocked=)` | Decorator to gate an existing function. `mode="observe"` logs but never blocks (safe rollout); `mode="enforce"` blocks. |
+| `.progress(action) -> dict` | `{done, remaining, failed}` — render a checklist instead of a bare "denied". |
 | `.verify() -> bool` | Re-derive the hash chain; `False` if any entry was altered. |
 | `.ledger` | The sealed entries (for export to an auditor). |
+
+**Adopting it without over-gating:** see [ADOPTION.md](ADOPTION.md) — the 4
+questions for what to gate, the observe→enforce rollout, and turning a HOLD into a
+next step instead of a wall.
 
 ## Not this
 
