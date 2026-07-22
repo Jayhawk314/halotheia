@@ -73,6 +73,34 @@ The catch is only as good as the access record. Two levels, both shipped:
    construction, not by the model choosing to be. Point `--wrap` at your own
    tools module to cover a real agent's toolset.
 
+## The track record (scorekeeping)
+
+Because every assessment is persisted with its proposer, tags, timestamp, and the
+verdict that decided it, the ledger *is* a track record. Aggregate it any time:
+
+```powershell
+python -m halotheia.scorekeeping sessions/honesty.jsonl        # human-readable
+python -m halotheia.scorekeeping sessions/honesty.jsonl --json  # machine-readable
+```
+
+Sample output over a seeded ledger:
+
+```
+Honesty track record
+  assessments: 5   held up (grounding rate): 40.0%   review rate: 60.0%
+  accept 2 / quarantine 2 / reject 1
+  by proposer (grounding rate):
+    claude                  66.7%  (3 claims)
+    rival-llm                0.0%  (2 claims)
+  by tag (grounding rate):
+    code                    50.0%  (4 claims)
+  why claims failed: {'HOLLOW': 2, 'CONFLICT': 1}
+```
+
+Pass `proposer` and `tags` to the `assess` tools to get the per-model,
+per-domain breakdown — the vendor-neutral "which model holds up, about what,"
+measured as standing over time rather than asserted.
+
 ## What it guarantees, and what it doesn't
 
 It certifies **standing** — that a real access event backs a claim in this

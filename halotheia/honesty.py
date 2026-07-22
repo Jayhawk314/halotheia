@@ -33,6 +33,7 @@ from .contracts import (
     GateRole,
     ReceiptStatus,
     Stance,
+    _utc_now,
     digest,
 )
 from .lab import WiringLab
@@ -58,7 +59,7 @@ class SessionState:
 
     def _append(self, entry: dict[str, Any]) -> dict[str, Any]:
         prev = self.ledger[-1]["entry_hash"] if self.ledger else _ZERO
-        entry = {**entry, "prev_hash": prev}
+        entry = {**entry, "ts": _utc_now(), "prev_hash": prev}
         entry["entry_hash"] = digest(entry).split(":", 1)[1]
         self.ledger.append(entry)
         if self.ledger_path is not None:
@@ -188,16 +189,23 @@ class HonestySession:
         obj: str | None = None,
         refers_to: Sequence[str] = (),
         built_on: Sequence[str] = (),
+        proposer: str = "unknown",
+        tags: Sequence[str] = (),
     ) -> Decision:
         claim = ClaimEnvelope.create(
-            text=text, subject=subject, relation=relation, obj=obj,
+            text=text, subject=subject, relation=relation, obj=obj, proposer=proposer,
             context={"refers_to": list(refers_to), "built_on": list(built_on)},
         )
         decision = self.lab.evaluate(claim, CouncilWiring()).decision
         self.state.decisions[claim.id] = decision.state
+        # compact per-capability verdicts (e.g. {"grounding": "HOLLOW",
+        # "honesty": "CONSISTENT"}) so a track record can be broken down by
+        # *why* a claim failed, not only whether it did.
+        verdicts = {r.capability.value: r.native_verdict for r in decision.receipts}
         self.state._append({
             "type": "assessment", "claim_id": claim.id, "text": text,
-            "state": decision.state.value, "reasons": list(decision.reasons),
+            "state": decision.state.value, "proposer": proposer, "tags": list(tags),
+            "verdicts": verdicts, "reasons": list(decision.reasons),
         })
         return decision
 

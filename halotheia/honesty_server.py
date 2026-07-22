@@ -99,22 +99,25 @@ def build_server(session: HonestySession | None = None, wrap: str | None = None)
 
     @mcp.tool()
     def assess(text: str, subject: str = "", relation: str = "", obj: str = "",
-               refers_to: list[str] | None = None, built_on: list[str] | None = None) -> dict:
+               refers_to: list[str] | None = None, built_on: list[str] | None = None,
+               proposer: str = "unknown", tags: list[str] | None = None) -> dict:
         """Judge a claim's standing in this session. `refers_to` lists the locators
-        it depends on; `built_on` lists prior claim_ids it concludes from. Returns
+        it depends on; `built_on` lists prior claim_ids it concludes from.
+        `proposer`/`tags` label the claim for the track record. Returns
         accept / quarantine / reject with receipts."""
         return decision_payload(session.assess(
             text, subject=subject or None, relation=relation or None, obj=obj or None,
-            refers_to=refers_to or (), built_on=built_on or ()))
+            refers_to=refers_to or (), built_on=built_on or (), proposer=proposer, tags=tags or ()))
 
     @mcp.tool()
     def assess_and_commit(text: str, subject: str = "", relation: str = "", obj: str = "",
-                          refers_to: list[str] | None = None, built_on: list[str] | None = None) -> dict:
+                          refers_to: list[str] | None = None, built_on: list[str] | None = None,
+                          proposer: str = "unknown", tags: list[str] | None = None) -> dict:
         """Assess a claim and, if accepted, record it as durable session truth so a
         later contradiction becomes detectable."""
         return decision_payload(session.assess_and_commit(
             text, subject=subject or None, relation=relation or None, obj=obj or None,
-            refers_to=refers_to or (), built_on=built_on or ()))
+            refers_to=refers_to or (), built_on=built_on or (), proposer=proposer, tags=tags or ()))
 
     @mcp.tool()
     def ledger() -> dict:
