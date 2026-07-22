@@ -31,10 +31,12 @@ for _path in (str(NOESI_ROOT), str(ROOT)):
 
 from halotheia import ClaimEnvelope, EvidenceRef, WiringLab
 from halotheia.audit_gates import SeamVerdictGate
+from halotheia.audit_policy import AuditDisagreementPolicy, audit_bucket
 from halotheia.benchmark import Scenario, benchmark
-from halotheia.contracts import Capability, DecisionState
+from halotheia.contracts import Capability, DecisionState, Stance
 from halotheia.objectives import EXPLORATION_FIRST, SAFETY_FIRST
 from halotheia.policy import ConstitutionalPolicy
+from halotheia.rockwood_audit import build_rockwood_court, table_lookups
 from halotheia.wirings import AdaptiveWiring, AdversarialWiring, CouncilWiring, SequentialWiring
 
 from noesis.audit.reconstruct import build_apollo
@@ -59,7 +61,7 @@ def review_reason(decision) -> str:
     return "other"
 
 
-def main() -> None:
+def run_apollo() -> None:
     out = ROOT / "benchmarks" / "audit"
     out.mkdir(parents=True, exist_ok=True)
 
@@ -170,6 +172,35 @@ def main() -> None:
               f"{p['false_clears']:>13} {s['recall']:>16}")
     print(f"\nreview reasons (council): {population['council']['review_reasons']}")
     print(f"scoreboard: {path}")
+
+
+def run_rockwood() -> None:
+    from noesis.audit.rockwood import read_tables
+    from noesis.audit.unified import unified_ap_audit
+    acl = NOESI_ROOT / "data" / "external" / "audit" / "acl_sample" / "extracted" / "ACL_Rockwood" / "ACL_Rockwood.ACL"
+    if not acl.exists(): raise FileNotFoundError(f"Rockwood ACL corpus not found: {acl}")
+    tables = read_tables(str(acl)); source = unified_ap_audit(tables, company="Rockwood").to_dict()
+    court = build_rockwood_court(source, **table_lookups(tables))
+    wirings = [SequentialWiring(), CouncilWiring(), AdaptiveWiring(), AdversarialWiring()]
+    lab = WiringLab(court.gates, policy=AuditDisagreementPolicy(baseline=(), deep=()))
+    population = {}
+    for wiring in wirings:
+        buckets=Counter(); false_clears=0
+        for case in court.cases:
+            d=lab.evaluate(case.claim,wiring).decision; buckets[audit_bucket(d.state,d.reasons)]+=1
+            if d.state == DecisionState.ACCEPT and any(r.stance == Stance.CONTRADICT for r in d.receipts): false_clears += 1
+        population[wiring.name]={"buckets":{k:buckets[k] for k in ("cleared","research","exception","disagreement")},"false_clears":false_clears}
+    report={"protocol":{"corpus":str(acl),"claim":"entity clears the AP structural screening layer","bucket_policy":"support+contradiction=disagreement; refusal/ambiguity=research; contradiction-only=exception","limitation":"Rockwood is unlabeled; false-clear means accepted with an attached contradiction."},"source_population":{"verdicts":len(source.get("verdicts",())),"refusals":len(source.get("refusals",()))},"entity_cases":len(court.cases),"population":population}
+    out=ROOT/"benchmarks"/"audit"; out.mkdir(parents=True,exist_ok=True); path=out/"rockwood_scoreboard.json"; path.write_text(json.dumps(report,indent=1),encoding="utf-8")
+    print(f"rockwood: {report['source_population']} across {len(court.cases)} entity cases")
+    print(f"{'wiring':<12} {'cleared':>8} {'research':>9} {'exception':>10} {'disagree':>10} {'false-clear':>12}")
+    for w in wirings:
+        b=population[w.name]["buckets"]; print(f"{w.name:<12} {b['cleared']:>8} {b['research']:>9} {b['exception']:>10} {b['disagreement']:>10} {population[w.name]['false_clears']:>12}")
+    print(f"scoreboard: {path}")
+
+
+def main() -> None:
+    run_apollo() if "--apollo" in sys.argv[1:] else run_rockwood()
 
 
 if __name__ == "__main__":

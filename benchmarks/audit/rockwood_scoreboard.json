@@ -1,0 +1,51 @@
+{
+ "protocol": {
+  "corpus": "C:\\Users\\JAMES\\github\\noesi-cpa\\data\\external\\audit\\acl_sample\\extracted\\ACL_Rockwood\\ACL_Rockwood.ACL",
+  "claim": "entity clears the AP structural screening layer",
+  "bucket_policy": "support+contradiction=disagreement; refusal/ambiguity=research; contradiction-only=exception",
+  "limitation": "Rockwood is unlabeled; false-clear means accepted with an attached contradiction."
+ },
+ "source_population": {
+  "verdicts": 39,
+  "refusals": 6
+ },
+ "entity_cases": 16,
+ "population": {
+  "sequential": {
+   "buckets": {
+    "cleared": 1,
+    "research": 7,
+    "exception": 3,
+    "disagreement": 5
+   },
+   "false_clears": 0
+  },
+  "council": {
+   "buckets": {
+    "cleared": 1,
+    "research": 7,
+    "exception": 3,
+    "disagreement": 5
+   },
+   "false_clears": 0
+  },
+  "adaptive": {
+   "buckets": {
+    "cleared": 1,
+    "research": 7,
+    "exception": 3,
+    "disagreement": 5
+   },
+   "false_clears": 0
+  },
+  "adversarial": {
+   "buckets": {
+    "cleared": 1,
+    "research": 7,
+    "exception": 3,
+    "disagreement": 5
+   },
+   "false_clears": 0
+  }
+ }
+}
