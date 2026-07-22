@@ -67,3 +67,52 @@ class AgentFirewall:
 
     def ledger_ok(self) -> bool:
         return self.session.ledger_ok()
+
+
+class Firewall:
+    """The product: one epistemic firewall for AI agents.
+
+    A single gate over an agent's actions. By default it uses the cheap,
+    deterministic grounding judge (no model, no tokens — the plan-native path). If
+    you configure a ``knowledge_graph`` and mark a belief ``high_stakes``, it
+    escalates that one call to the full COG + ZFC/CAT coherence court. Cheap by
+    default, expensive only when the stakes justify it.
+
+        fw = Firewall(ledger_path="audit.jsonl")
+        fw.observe("api", "returns://o1", "return CONFIRMED")     # what the agent checked
+        fw.check("refund o1", "o1 was returned",                 # the action + its belief
+                 subject="o1", relation="return_status", obj="returned",
+                 refers_to=["returns://o1"])                     # -> AUTHORIZE / HOLD / BLOCK
+    """
+
+    def __init__(self, *, ledger_path: str | None = None, knowledge_graph=None) -> None:
+        self.grounding = AgentFirewall(ledger_path)
+        self._graph = knowledge_graph
+        self._coherence = None  # built lazily so the cheap path stays dependency-free
+
+    @property
+    def coherence(self):
+        if self._coherence is None:
+            if self._graph is None:
+                raise RuntimeError("configure knowledge_graph to use coherence checks")
+            from .coherence_firewall import CoherenceFirewall
+            self._coherence = CoherenceFirewall(self._graph)
+        return self._coherence
+
+    def observe(self, kind: str, locator: str, content: str) -> None:
+        self.grounding.observe(kind, locator, content)
+
+    def check(
+        self, action: str, belief: str, *,
+        subject: str, relation: str, obj: str,
+        refers_to: Sequence[str] = (), high_stakes: bool = False,
+    ) -> ActionOutcome:
+        """Gate `action`. Grounding by default; the coherence court when
+        ``high_stakes`` and a knowledge graph is configured."""
+        if high_stakes and self._graph is not None:
+            return self.coherence.judge(subject, relation, obj)
+        return self.grounding.judge(
+            belief, subject=subject, relation=relation, obj=obj, refers_to=refers_to)
+
+    def ledger_ok(self) -> bool:
+        return self.grounding.ledger_ok()
