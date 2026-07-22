@@ -24,7 +24,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NOESI_ROOT = ROOT.parent / "noesi-cpa"
+# noesi-cpa is vendored in-repo (ROOT / "noesi-cpa"); fall back to the old
+# sibling checkout (ROOT.parent / "noesi-cpa") only if the in-repo copy is absent.
+NOESI_ROOT = ROOT / "noesi-cpa" if (ROOT / "noesi-cpa").is_dir() else ROOT.parent / "noesi-cpa"
 for _path in (str(NOESI_ROOT), str(ROOT)):
     if _path not in sys.path:
         sys.path.insert(0, _path)

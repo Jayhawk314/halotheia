@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noesis"
+version = "0.1.0"
+description = "A living cognition loop hosted on the uxok microkernel: observe -> propose -> judge -> remember, hot-reloadable while running."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "uxok",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic"]
+aero = ["h5py"]
+grid = ["pandas>=2.0", "openpyxl>=3.1"]
+mcp = ["mcp>=1.2"]
+dev = ["pytest", "pytest-asyncio"]
+
+[tool.setuptools.packages.find]
+include = ["noesis*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

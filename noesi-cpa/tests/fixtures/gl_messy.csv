@@ -1,0 +1,9 @@
+Journal No,Posting Date,GL Account No.,Acct Name,DR Amount,CR Amount,Line Description,Entered By,Source Code
+JE-1001,01/03/2023,4000,Sales Revenue,,10000.00,invoice batch,jsmith,AR
+JE-1001,01/03/2023,1200,Accounts Receivable,10000.00,,invoice batch,jsmith,AR
+JE-1002,01/07/2023,6000,Office Expense,250.00,,supplies,system,AP
+JE-1002,01/07/2023,1000,Cash,,250.00,supplies,system,AP
+JE-9001,12/30/2023,4000,Sales Revenue,,50000.00,adjustment,cfo,MANUAL
+JE-9001,12/30/2023,2900,Deferred Revenue,50000.00,,adjustment,cfo,MANUAL
+JE-1003,02/15/2023,6100,Rent Expense,5100.00,,rent,jsmith,AP
+JE-1003,02/15/2023,1000,Cash,,5000.00,rent,jsmith,AP

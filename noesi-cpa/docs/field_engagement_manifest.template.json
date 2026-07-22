@@ -1,0 +1,26 @@
+{
+  "manifest_version": "noesis-field-engagement-v1",
+  "engagement": {
+    "company": "REPLACE_WITH_ENTITY",
+    "fye": "YYYY-MM-DD",
+    "currency": "USD"
+  },
+  "authorship": {
+    "external_to_noesi": true,
+    "prepared_by": "REPLACE_WITH_NAME",
+    "organization": "REPLACE_WITH_ORGANIZATION",
+    "declaration": "I prepared or obtained these exports independently of the noesi demo and synthetic datasets."
+  },
+  "files": [
+    {
+      "role": "Payments",
+      "path": "payments.csv",
+      "sha256": "REPLACE_WITH_64_HEX_SHA256",
+      "source_system": "REPLACE_WITH_ERP_OR_BANK",
+      "extraction_method": "REPLACE_WITH_REPORT_OR_QUERY",
+      "period_start": "YYYY-MM-DD",
+      "period_end": "YYYY-MM-DD",
+      "control_total": null
+    }
+  ]
+}

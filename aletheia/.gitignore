@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+sessions/*.jsonl
+demo_session.jsonl
+law_session.jsonl
+mata_session.jsonl

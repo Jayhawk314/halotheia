@@ -1,0 +1,11 @@
+FILE_NAME 'acl_mini.fil'
+~.01/01/2020 00:00:00 SAMPLE EXTRACT FIELDS ALL TO acl_mini
+~Input : Records:2         Control Total:0
+~Output: Records:2         Control Total:0
+RECORD_LENGTH 39 SKIP 0 ASCII 
+id             ASCII       1   4    
+vendor         ASCII       5  10    
+amount         NUMERIC    15   8 2  
+txn_date       DATETIME   23  10   PICTURE "YYYY-MM-DD"  
+active         LOGICAL    33   1    
+C_native       ACL        34   6 2  

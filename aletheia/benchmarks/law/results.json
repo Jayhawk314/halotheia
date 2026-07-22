@@ -1,0 +1,355 @@
+{
+  "protocol": {
+    "corpus": "five hash-pinned born-digital appellate briefs",
+    "ground_truth": "41 human-curated sentinels plus a parser-derived full-TOA proxy",
+    "selection_warning": "sentinels were chosen after document inspection and are regression targets, not an unbiased recall sample",
+    "quote_precision": null,
+    "quote_precision_reason": "no independent quote-attribution labels yet",
+    "time_saved": null,
+    "time_saved_reason": "requires a human review baseline; runtime is not time saved"
+  },
+  "documents": [
+    {
+      "id": "chiles_amicus",
+      "source_url": "https://www.supremecourt.gov/DocketPDF/23/23-477/328330/20241015160830144_Amicus%20Brief%20-%20Merits.pdf",
+      "sha256": "c2ac6635124f43bac01fec5d9ccc0eba2dd2daa3f1df2de5c7a1679108d074c8",
+      "pages": 40,
+      "body_pages": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "extraction": {
+        "expected": 8,
+        "found": 8,
+        "recall": 1.0,
+        "missed": [],
+        "extracted_full_authorities": 30,
+        "toa_proxy": {
+          "expected": 30,
+          "found": 29,
+          "recall": 0.9666666666666667,
+          "missed": [
+            {
+              "name": "Men v. Selective Srv. Sys.",
+              "cite": "141 S. Ct. 1815"
+            }
+          ],
+          "warning": "same parser transcribes the TOA; this is a coverage proxy, not independent ground truth"
+        }
+      }
+    },
+    {
+      "id": "duffey_merits",
+      "source_url": "https://www.supremecourt.gov/DocketPDF/23/23-1002/326094/20240916170317980_Duffey%20Merits%20Brief%209-16-24%20Final.pdf",
+      "sha256": "5be47e5e41fa68052a0bb863d3954d98d6902c129cb9b89489b35f1ec0b7f85f",
+      "pages": 98,
+      "body_pages": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "extraction": {
+        "expected": 9,
+        "found": 9,
+        "recall": 1.0,
+        "missed": [],
+        "extracted_full_authorities": 84,
+        "toa_proxy": {
+          "expected": 83,
+          "found": 83,
+          "recall": 1.0,
+          "missed": [],
+          "warning": "same parser transcribes the TOA; this is a coverage proxy, not independent ground truth"
+        }
+      }
+    },
+    {
+      "id": "fischer_merits",
+      "source_url": "https://www.supremecourt.gov/DocketPDF/23/23-5572/299098/20240129162026723_Fischer%20Opening%20Merits%20Brief.pdf",
+      "sha256": "7c3d776983d71d30f8c94a167e80f7936efffcf483f068558944f4a54750ef7e",
+      "pages": 56,
+      "body_pages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "extraction": {
+        "expected": 8,
+        "found": 8,
+        "recall": 1.0,
+        "missed": [],
+        "extracted_full_authorities": 56,
+        "toa_proxy": {
+          "expected": 47,
+          "found": 47,
+          "recall": 1.0,
+          "missed": [],
+          "warning": "same parser transcribes the TOA; this is a coverage proxy, not independent ground truth"
+        }
+      }
+    },
+    {
+      "id": "us_v_trump_petition",
+      "source_url": "https://www.justice.gov/d9/2024-01/23-624_u.s_v._trump_pet.pdf",
+      "sha256": "75ea858ba4001c74f0f5adf7cf3c9d7e98667dce37428bdcf6f1053400886873",
+      "pages": 81,
+      "body_pages": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "extraction": {
+        "expected": 8,
+        "found": 8,
+        "recall": 1.0,
+        "missed": [],
+        "extracted_full_authorities": 20,
+        "toa_proxy": {
+          "expected": 17,
+          "found": 17,
+          "recall": 1.0,
+          "missed": [],
+          "warning": "same parser transcribes the TOA; this is a coverage proxy, not independent ground truth"
+        }
+      }
+    },
+    {
+      "id": "wolford_amicus",
+      "source_url": "https://www.supremecourt.gov/DocketPDF/24/24-1046/385612/20251124141741988_24-1046%20Amicus%20Brief%20of%20ANJRPC%20NJFOS%20NYSRPA%20GOAL.pdf",
+      "sha256": "ea9c96fbe07047b7b5e6f2d3dd87e3d26493b7f34dbbed3331169e4908f794d9",
+      "pages": 24,
+      "body_pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "extraction": {
+        "expected": 8,
+        "found": 8,
+        "recall": 1.0,
+        "missed": [],
+        "extracted_full_authorities": 9,
+        "toa_proxy": {
+          "expected": 8,
+          "found": 8,
+          "recall": 1.0,
+          "missed": [],
+          "warning": "same parser transcribes the TOA; this is a coverage proxy, not independent ground truth"
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "briefs": 5,
+    "expected_authorities": 41,
+    "found_authorities": 41,
+    "extraction_recall": 1.0,
+    "toa_proxy_expected": 185,
+    "toa_proxy_found": 184,
+    "toa_proxy_recall": 0.9945945945945946,
+    "offline_runtime_seconds": 7.169
+  },
+  "online": {
+    "natural_authorities_checked": 199,
+    "natural_statuses": {
+      "agree": 127,
+      "not_assessed": 72
+    },
+    "per_document": [
+      {
+        "id": "chiles_amicus",
+        "authorities_checked": 30,
+        "statuses": {
+          "agree": 12,
+          "not_assessed": 18
+        },
+        "manual_review_rate": 0.6
+      },
+      {
+        "id": "duffey_merits",
+        "authorities_checked": 84,
+        "statuses": {
+          "not_assessed": 18,
+          "agree": 66
+        },
+        "manual_review_rate": 0.21428571428571427
+      },
+      {
+        "id": "fischer_merits",
+        "authorities_checked": 56,
+        "statuses": {
+          "agree": 38,
+          "not_assessed": 18
+        },
+        "manual_review_rate": 0.32142857142857145
+      },
+      {
+        "id": "us_v_trump_petition",
+        "authorities_checked": 20,
+        "statuses": {
+          "not_assessed": 12,
+          "agree": 8
+        },
+        "manual_review_rate": 0.6
+      },
+      {
+        "id": "wolford_amicus",
+        "authorities_checked": 9,
+        "statuses": {
+          "agree": 3,
+          "not_assessed": 6
+        },
+        "manual_review_rate": 0.6666666666666666
+      }
+    ],
+    "manual_review_count": 72,
+    "manual_review_rate": 0.36180904522613067,
+    "adversarial_mutations_intended": 39,
+    "adversarial_mutations_parsed": 39,
+    "adversarial_mutation_parse_rate": 1.0,
+    "false_verifications": 0,
+    "false_verification_rate": 0.0,
+    "citation_check_runtime_seconds": 340.158
+  },
+  "product_gates": {
+    "extraction_proxy_at_least_99_percent": true,
+    "zero_false_verifications_and_95_percent_mutation_coverage": true,
+    "manual_review_at_most_15_percent": false,
+    "citation_runtime_at_most_60_seconds": false,
+    "quote_precision_at_least_99_percent": null,
+    "positive_human_time_saved": null
+  },
+  "product_ready": false
+}
