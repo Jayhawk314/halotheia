@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Review register and sealed workpaper snapshot identity."""
 
 from noesis.audit.review import snapshot_hash, source_register

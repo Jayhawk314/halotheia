@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Extractor v1: proposals are proposals, not claims (GRAMMAR.md section 10; law 1)."""
 
 import tempfile

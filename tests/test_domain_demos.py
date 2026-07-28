@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Lock in the fresh-domain demos: one assertion per verification shape."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Citation extraction for briefs, on eyecite (Free Law Project).
 
 eyecite replaces the v1 regex from examples/law_extract_brief.py — professional-grade

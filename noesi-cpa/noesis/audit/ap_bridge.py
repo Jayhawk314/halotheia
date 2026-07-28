@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """ap_bridge — run the standalone AP-recovery module inside the engagement.
 
 The ``noesis.ap`` module already finds duplicate/split/overbill/unsupported

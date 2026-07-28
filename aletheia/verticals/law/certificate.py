@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The Certificate of Citation Verification — the deliverable.
 
 Not a report about the brief; a sealed record of what was actually checked, with the

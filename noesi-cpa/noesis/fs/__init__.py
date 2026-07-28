@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """fs — financial-statement forensics, the top of the audit on public data.
 
 Unlike the AP module (real payments, no labels), this one can finally produce a

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Supervisor — consumes the kernel's error signals and evicts repeat offenders.
 
 Adapted from uxok's example_host: counts ``core.plugin_error``/``core.hook_error``

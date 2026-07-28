@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Append-only JSONL session ledger, and the ONE DOOR into committed memory.
 
 Schema: LEDGER_SPEC.md (v1). Everything — committed memory, expiry, access history —

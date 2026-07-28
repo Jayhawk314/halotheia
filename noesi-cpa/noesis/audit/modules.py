@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """modules — the per-cycle audit procedures, as recompute/exception detectors.
 
 Each detector reads the engagement's subledgers and returns findings. A finding

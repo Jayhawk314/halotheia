@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Claim extraction v1 — deliberately dumb (GRAMMAR.md section 10; HANDOFF P2).
 
 Regex recognizers propose claims from free text. Extraction is a PROPOSER in the

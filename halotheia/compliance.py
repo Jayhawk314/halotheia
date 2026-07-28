@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Continuous compliance evidence — the tamper-evident ledger, as a sellable artifact.
 
 Every decision the court seals into a hash-chained ledger is compliance evidence:

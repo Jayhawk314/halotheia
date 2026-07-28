@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """engagement_view — render a UnifiedReport as the traditional audit-process file.
 
 Phase 2 of the full-audit connection. The cross-engagement ledger (`ledger.py`)

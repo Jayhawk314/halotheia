@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Synthetic GRID- and SEC-shaped fixtures for the scalar CLASH demo.
 
 These are not integrations with the sibling repositories. Use

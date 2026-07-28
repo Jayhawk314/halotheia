@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Cite-standing filter for legal drafting — the first vertical experiment.
 
 Run:  python examples/law_cite_check.py

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The graph substrate: edges with confidence and provenance, plus closure math.
 
 This is mechanism, not policy. Which gaps matter, what counts as evidence, and

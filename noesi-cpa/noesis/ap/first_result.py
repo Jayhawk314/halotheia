@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """first_result — the falsifiable benchmark for AP recovery.
 
 Against a register with locked, injected leaks we report:

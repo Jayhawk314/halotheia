@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Detector-independent blind injections for Rockwood validation.
 
 This module only transforms accounting records and writes a private manifest.

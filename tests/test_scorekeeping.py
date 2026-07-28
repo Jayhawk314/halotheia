@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The honesty track record aggregated from a persisted ledger."""
 
 from __future__ import annotations

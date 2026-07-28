@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """audit — a whole-company-shaped evidence engine, graded per cycle.
 
 This is the umbrella the per-cycle modules (revenue/AR, inventory, payables,

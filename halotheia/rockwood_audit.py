@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Turn Noesi's unified Rockwood report into entity-level Halotheia cases.
 
 No Noesi classes cross this boundary.  The adapter consumes the plain dict from

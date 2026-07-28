@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """synthetic — a generic seam: two independent sources that should agree.
 
 Two producers observe the same set of things. Most of the time they corroborate

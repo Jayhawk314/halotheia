@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The KOMPOSOS math engines standing trial in halotheia's court.
 
 This is the end-to-end proof that the two systems unify with NO changes to the

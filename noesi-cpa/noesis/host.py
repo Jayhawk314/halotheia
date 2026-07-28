@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """host.py — boots a Core, loads every cognition plugin, waits for shutdown.
 
 Run as a module from the repo root:

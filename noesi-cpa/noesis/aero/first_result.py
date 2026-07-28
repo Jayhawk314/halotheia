@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """first_result — the falsifiable benchmark. "It seems to work" is not a metric.
 
 Because the synthetic fleet hands us the true onset and failure of every engine,

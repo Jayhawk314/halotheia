@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Agent-organ parsing: CLI envelope -> proposals, without spawning the CLI."""
 
 from __future__ import annotations

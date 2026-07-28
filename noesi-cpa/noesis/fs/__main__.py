@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Live forensic screen on real SEC EDGAR data.
 
     python -m noesis.fs --ticker ENRN --fy 2000

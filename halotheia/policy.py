@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Conservative decision policy shared by all wiring experiments."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Proof-carrying tool calls: the firewall gates real tool dispatch.
 
 Pure-stdlib (honesty core only). Drives the adapter with simulated Anthropic

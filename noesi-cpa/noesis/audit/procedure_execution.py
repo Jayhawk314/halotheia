@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Execute procedures newly supported by approved engagement evidence.
 
 The evidence lifecycle establishes that a supplied file is suitable for use.  This

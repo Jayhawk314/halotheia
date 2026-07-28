@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 '''Measure aletheia-law on hash-pinned, born-digital appellate briefs.
 
 The author-created Table of Authorities supplies a curated authority reference set.

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """ledger — the reviewable verdict ledger UI over noesi's audit receipts.
 
 Collects the canonical `SeamVerdict` receipts every engagement emits (the Apollo

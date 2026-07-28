@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Unified engagement spine: cycle x assertion x phase x class process mapping."""
 
 from pathlib import Path

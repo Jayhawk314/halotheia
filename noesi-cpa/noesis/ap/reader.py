@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """reader — ingest a real public payment register into the AP model.
 
 Public "checkbook" data (USAspending, state/city comptroller open data) is messy

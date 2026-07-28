@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Watcher — hot-reloads plugin files that change on disk.
 
 Adapted from uxok's example_host. Scans ``watch_dir`` on a self-rescheduling

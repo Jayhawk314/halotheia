@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """aletheia-law: citation standing for legal drafting.
 
 Deterministic pipeline: eyecite extraction -> CourtListener existence/text retrieval

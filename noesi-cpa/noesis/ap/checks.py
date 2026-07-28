@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """checks — the AP-recovery detectors, and the naive ERP-style control.
 
 Each detector reads the register and yields ``Finding``s. ``recover`` runs the

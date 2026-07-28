@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Head-to-head: a fair ACL AP script vs noesi's structural engine.
 
 Runs both engines on the same Rockwood data — the injected copy (which has a

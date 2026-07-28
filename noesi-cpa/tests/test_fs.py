@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Tests for the fs forensic screen: math, refusal, canonical receipts, panel.
 
 All offline — no network. The live EDGAR path is exercised by hand via

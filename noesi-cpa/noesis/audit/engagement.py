@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """engagement — one company's books, its answer key, and per-cycle grading.
 
 Domain-blind container the audit modules read from and score against. A

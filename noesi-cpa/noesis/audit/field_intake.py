@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Validate an independently authored field-engagement intake manifest.
 
 This boundary deliberately refuses repository-authored demo data as field evidence.

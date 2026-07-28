@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Procedure contracts compile supplied evidence into honest coverage."""
 
 from noesis.audit.procedures import (

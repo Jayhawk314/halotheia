@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Evidence pointers: what allegedly backs a claim. GRAMMAR.md section 4.
 
 An Evidence object never proves anything by itself — it only *resolves* (or fails to)

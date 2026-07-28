@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """noesis.mcp — drive the noesi audit engine from an AI agent over MCP.
 
 ``tools`` holds the pure, JSON-returning tool functions (testable with no SDK and

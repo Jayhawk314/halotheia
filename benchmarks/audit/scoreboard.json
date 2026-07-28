@@ -56,7 +56,7 @@
     "tension": 8
    },
    "false_clears": 0,
-   "wall_seconds": 0.001,
+   "wall_seconds": 0.002,
    "by_cycle": {
     "cash": {
      "accept": 1

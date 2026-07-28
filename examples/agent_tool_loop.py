@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Proof-carrying tool calls — the epistemic firewall wrapping a real agent's
 tool layer. This is the first framework adapter (the product's MVP wedge).
 

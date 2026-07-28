@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Drug-repurposing coherence on a real verified pharma graph.
 
 Skips unless the vendored KOMPOSOS engines, pronoia, and aletheia all import.

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """run — audit a whole engagement and grade every cycle against the answer key.
 
 Single entry point:

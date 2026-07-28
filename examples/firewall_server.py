@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The epistemic firewall as a hosted service (stdlib only).
 
 Exposes the firewall + HOLD review queue + tamper-evident ledger over HTTP:

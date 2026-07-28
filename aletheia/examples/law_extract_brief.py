@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Extractor + cite-standing filter on a REAL brief: Mata v. Avianca, ECF 21.
 
 Run:  python examples/law_extract_brief.py

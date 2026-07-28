@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """models — the forensic scores, as pure functions over two years of financials.
 
 Beneish M-score (1999): eight indices comparing year t to t-1; the model was fit

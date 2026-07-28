@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Versioned audit-procedure contracts and engagement coverage compilation.
 
 The detector engines answer findings.  Procedure contracts answer the question

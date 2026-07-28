@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """evidence_packet — a portable, reperformable evidence packet (receipt v2).
 
 A sealed ``SeamVerdict`` proves *what the engine decided*. An evidence packet is

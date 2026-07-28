@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Workspace — the Global Workspace: one shared graph every organ reads and writes.
 
 Provides the ``workspace`` capability. Backend is ``MiniGraph`` by default; set

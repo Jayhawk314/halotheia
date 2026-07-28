@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Materiality-weighted ranking of the structural research queue.
 
 This is NOT a new detector and it manufactures no concern. It is an **ordering

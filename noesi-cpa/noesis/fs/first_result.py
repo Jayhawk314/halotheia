@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """first_result — the falsifiable benchmark for the Beneish forensic screen.
 
 Against a labeled panel of illustrative firm-years we report:

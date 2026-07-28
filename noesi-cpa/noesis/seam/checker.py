@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Scalar comparison policy used by the synthetic CLASH benchmark.
 
 For each matched numeric pair it computes disagreement in tolerance units,

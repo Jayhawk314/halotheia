@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """reconstruct — an Apollo-shaped synthetic engagement with local labels.
 
 The licensed casebook is not bundled, so this generates books and subledgers

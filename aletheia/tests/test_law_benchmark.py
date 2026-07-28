@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 '''Law benchmark protocol helpers; the test suite never downloads corpus PDFs.'''
 
 import unittest

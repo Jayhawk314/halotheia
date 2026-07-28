@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Tests for the Rockwood whole-company Engagement mapping and seam check.
 
 The referential-integrity core is tested deterministically on synthetic tables.

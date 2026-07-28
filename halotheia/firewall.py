@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The epistemic firewall: gate an agent action on the belief behind it.
 
 Every guardrail on the market checks whether an action is *permitted* (budget

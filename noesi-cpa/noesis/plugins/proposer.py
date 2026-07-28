@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Composer — the deterministic proposal organ: closes compositions.
 
 Subscribes to ``cognition.gap`` and proposes the direct edge the gap implies,

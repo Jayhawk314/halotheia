@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Quantale decay, annihilator absorption, and the composition laws (GRAMMAR.md section 7)."""
 
 import unittest

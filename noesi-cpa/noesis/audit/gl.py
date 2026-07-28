@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """gl — ingest a real client general ledger / trial balance CSV and audit it.
 
 Real books do not arrive in a fixture schema: column names vary (Account / Acct /

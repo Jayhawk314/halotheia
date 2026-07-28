@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """ncmapss_reader — BLANK organ #1: turns raw flight data into a live stream.
 
 The only aerospace-aware ingest organ. Real N-CMAPSS files contain many 1 Hz

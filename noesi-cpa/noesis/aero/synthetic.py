@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """synthetic — an N-CMAPSS-shaped fleet with known ground truth.
 
 Real N-CMAPSS is high-fidelity simulation whose ``.h5`` files you download from

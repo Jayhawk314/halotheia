@@ -1,0 +1,29 @@
+Halotheia
+Copyright (c) 2024-2026 James Ray Hawkins
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this file except in compliance with the License. You may obtain a copy of the
+License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+SCOPE OF THIS LICENSE
+================================================================================
+
+The Apache 2.0 license in the LICENSE file covers the ORIGINAL SOURCE CODE of
+this repository and nothing else.
+
+================================================================================
+THIRD-PARTY DEPENDENCY
+================================================================================
+
+KOMPOSOS-V-base/bridges/cog_reasoning.py, knowledge_manager.py,
+optimus_plugin.py, and session_manager.py integrate with Orion Core, a
+plugin-host framework by Borkwork (https://github.com/borkwork/orion-framework),
+licensed separately under MIT. Orion Core itself is NOT bundled in this
+repository — these bridge files expect it on an adjacent import path at runtime
+and are inert without it present. Nothing in this repository's Apache 2.0
+license extends to Orion Core.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

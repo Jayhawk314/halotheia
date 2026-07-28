@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Tests for the tamper-evident decision trail (hash-chained disposition log)."""
 
 from __future__ import annotations

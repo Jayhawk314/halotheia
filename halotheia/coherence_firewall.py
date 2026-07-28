@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The coherence firewall — where the math engines and the firewall become one.
 
 The honesty-core firewall (``halotheia.firewall``) asks "did you observe this?".

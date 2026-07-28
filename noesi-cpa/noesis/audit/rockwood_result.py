@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Print the Rockwood coverage map and referential-integrity findings.
 
     python -m noesis.audit.rockwood_result [path/to/ACL_Rockwood.ACL]

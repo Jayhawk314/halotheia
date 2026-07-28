@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """P1 slip-on surface core: Session operations and the tool-call wrapper.
 
 All stdlib — the MCP transport layer is not needed to test the behavior it exposes.

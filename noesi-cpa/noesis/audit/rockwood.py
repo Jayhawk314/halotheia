@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """rockwood — map the Rockwood whole-company ACL corpus into an Engagement.
 
 Rockwood is a real (tutorial) company with 19 linked tables — customers,

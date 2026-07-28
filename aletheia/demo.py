@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Hand-run P0 demo: watch a HOLLOW claim poison a composed conclusion.
 
 Run:  python demo.py

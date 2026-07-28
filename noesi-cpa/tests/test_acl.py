@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Tests for the read-only ACL layout + FIL reader.
 
 Deterministic tests run on a small committed fixture. An additional oracle test

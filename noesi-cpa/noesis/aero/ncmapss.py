@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Schema-checked N-CMAPSS HDF5 ingestion at flight-cycle granularity.
 
 N-CMAPSS records many 1 Hz samples inside each flight. The monitor's

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """score — grade the forensic flags against known fraud/clean labels.
 
 A labeled panel is firms whose outcome is known (SEC-charged fraud vs clean peer).

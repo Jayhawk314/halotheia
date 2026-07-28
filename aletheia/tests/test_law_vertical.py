@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Law vertical: the three failure classes land the right verdicts, offline.
 
 Uses a fake transport — the suite never touches the network. Skipped entirely if

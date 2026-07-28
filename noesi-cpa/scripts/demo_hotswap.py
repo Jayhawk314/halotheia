@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Live demo driver: boot the host, let it think, hot-swap the judge, shut down.
 
 Spawns ``python -m noesis.host``, waits for the boot line, lets the loop run a

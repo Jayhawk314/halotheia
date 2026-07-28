@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """policy — code-policy seam adapters for the ACL sample corpus.
 
 Two mirror-image checks against an authoritative code reference *supplied by the

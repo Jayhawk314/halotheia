@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The epistemic firewall as a Claude Code hook — plan-native, zero tokens.
 
 This turns the firewall into a layer you switch on inside your own terminal

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The standing pipeline: brief text -> judged authorities -> composed standing.
 
 Verdicts come only from aletheia.judge; this module's job is to turn retrieval

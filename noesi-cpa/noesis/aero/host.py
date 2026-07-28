@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """host.py — boots the AERO monitor as a living loop and prints its warnings.
 
     python -m noesis.aero.host

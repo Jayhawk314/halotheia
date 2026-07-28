@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """trail — a tamper-evident, append-only log of the auditor's decisions.
 
 Every disposition (the human-in-the-loop judgment on a finding) is appended as a

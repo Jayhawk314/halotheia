@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The coherence firewall: gate an agent action on a verified knowledge graph.
 
 An autonomous logistics agent is about to act on a belief — "this warehouse can

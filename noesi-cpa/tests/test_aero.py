@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Tests for the AERO drift monitor: the falsifiable result and the honest core."""
 
 from __future__ import annotations

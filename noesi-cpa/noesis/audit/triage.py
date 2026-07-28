@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Two-batch structural triage over the whole population.
 
 This is the KOMPOSOS value applied to audit: instead of reasoning about every

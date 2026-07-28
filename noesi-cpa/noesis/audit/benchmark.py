@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Blind-injection benchmark orchestration for Rockwood.
 
 The detector runs without the private manifest. Scoring occurs afterward.

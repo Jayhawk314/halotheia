@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Adapters that wrap audit engines (e.g. noesi-cpa) as halotheia gates.
 
 These gates never import noesi. Engine callables and plain-dict findings are

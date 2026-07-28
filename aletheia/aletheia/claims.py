@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Claim objects: every assertion-bearing utterance, typed. GRAMMAR.md sections 1-3.
 
 Claims are frozen from birth; correction is a new claim, never an edit.

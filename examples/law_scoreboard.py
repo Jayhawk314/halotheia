@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Halotheia's first real scoreboard: four wirings judge the citations of five
 hash-pinned appellate briefs, with aletheia's law vertical as the engines.
 

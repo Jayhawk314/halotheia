@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Priority 7 independent-validation harness: gates, sealing, and scoring."""
 
 import json

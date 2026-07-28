@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """FIXED organ: validate, deduplicate, and durably receipt seam verdicts."""
 
 from __future__ import annotations

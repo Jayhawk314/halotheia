@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Smoke-test Halotheia as a live uxok capability (Python 3.12+)."""
 
 from __future__ import annotations

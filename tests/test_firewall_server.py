@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The hosted firewall: gate -> review -> resolve -> ledger over real HTTP.
 
 Starts the stdlib server on an ephemeral port and drives it end to end.

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The domain-verification kit — stand up a new domain in a few lines.
 
 Every domain in this system is the same shape: wrap a deterministic check as a

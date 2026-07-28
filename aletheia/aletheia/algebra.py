@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The confidence algebra: a quantale with an annihilator (GRAMMAR.md section 7).
 
 Confidence composes multiplicatively (it can only decay); status composes by minimum

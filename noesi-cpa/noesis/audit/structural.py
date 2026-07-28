@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Audit-specific structural coherence over evidential accounting graphs.
 
 The generic KOMPOSOS oracle predicts links; it is not used as an exception

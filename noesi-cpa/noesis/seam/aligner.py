@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Numeric-demo alignment with explicit orphan and ambiguity handling.
 
 Readings are grouped by ``key``. A key seen by only one expected source is an

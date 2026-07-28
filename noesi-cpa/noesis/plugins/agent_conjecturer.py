@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Agent conjecturer — Claude Code itself as an organ of the loop.
 
 Spawns the local ``claude`` CLI in headless mode (``claude -p --output-format

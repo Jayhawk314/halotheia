@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Session sheaf check v1 (GRAMMAR.md section 8).
 
 All claims sharing (subject, relation) must agree on their objects across the whole

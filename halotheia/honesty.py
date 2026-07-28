@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """An LLM-honesty layer built on the court.
 
 The bet, from the origin story that started this workspace: a model reviewing a

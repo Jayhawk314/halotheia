@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """engagement_ingest — ingest a client's own multi-file AP engagement.
 
 The Rockwood path reads one bundled ACL corpus. Real clients export *separate*

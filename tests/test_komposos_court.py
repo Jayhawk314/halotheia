@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The unified-wiring proof, as a test.
 
 Skips cleanly unless the vendored KOMPOSOS engines (cog, zfc), pronoia, and

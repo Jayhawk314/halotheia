@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Every judge rule, positive and negative, plus precedence (GRAMMAR.md section 6)."""
 
 import tempfile

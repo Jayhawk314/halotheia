@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Tests for the MCP tool functions (the agent-facing audit operations).
 
 These exercise the pure logic — no MCP SDK and no network. ``screen_company`` hits

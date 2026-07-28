@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """noesis — a living cognition loop hosted on the uxok microkernel.
 
 Observe -> propose -> judge -> remember, continuously, on the kernel's tick

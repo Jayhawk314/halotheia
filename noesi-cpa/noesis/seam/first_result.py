@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Falsifiable benchmark for the local scalar CLASH policy.
 
 The generic, grid-shaped, and sec-shaped cases here are all synthetic. They

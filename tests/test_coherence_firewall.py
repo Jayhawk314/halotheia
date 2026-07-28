@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The coherence firewall: real COG + ZFC/CAT engines decide an agent's action.
 
 Skips unless the vendored KOMPOSOS engines import. Asserts a belief that coheres

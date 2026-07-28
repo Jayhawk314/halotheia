@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Dempster-Shafer fusion of structural detectors, per entity.
 
 Several structural detectors can implicate the *same* entity (a vendor flagged as

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """fixtures — labeled firm-years for the Beneish mechanism scoreboard.
 
 **These are illustrative profiles, not real filings.** They are constructed to

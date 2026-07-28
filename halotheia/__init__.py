@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Halotheia: an experimental constitution for heterogeneous reasoning engines.
 
 The package deliberately owns orchestration semantics, not engine internals.

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Run a sibling repository's native checker through the living seam ledger.
 
     python -m noesis.seam.host --domain grid

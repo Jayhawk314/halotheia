@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Prove a configured Halotheia lab survives an actual uxok source reload."""
 
 from __future__ import annotations

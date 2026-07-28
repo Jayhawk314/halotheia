@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """edgar — pull real as-reported financials from SEC EDGAR XBRL.
 
 Uses the free ``data.sec.gov`` company-facts API (XBRL, ~2009 onward). For each

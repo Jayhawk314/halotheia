@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Audit scoreboard: the four wirings judge a noesi-cpa engagement's findings.
 
 Second domain in the same court that judges law. Each noesi finding becomes a

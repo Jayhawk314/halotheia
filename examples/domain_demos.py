@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Fresh domains wired into the same court, each in a few lines, all runnable.
 
 These exist to prove the build recipe generalizes across the distinct

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """closure — extend the disbursement composite past payment to bank and GL.
 
 Triage closes ``PO -> voucher -> payment``; the money isn't audited until it

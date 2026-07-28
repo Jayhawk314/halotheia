@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Hot-swap payload — a stricter judge, same name, same verdict vocabulary.
 
 Load while the host runs (the conductor/test does it via ``kernel.lifecycle``,

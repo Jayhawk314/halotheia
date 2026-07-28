@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Audit-specific adjudication where disagreement is a review state, not a loss.
 
 The base constitutional policy is intentionally strict: any explicit

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Exercise the real PRONOIA honesty function and Aletheia ledger adapter."""
 
 from __future__ import annotations

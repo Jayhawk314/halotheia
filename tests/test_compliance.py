@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Compliance evidence package: control results + tamper-evidence.
 
 Pure-stdlib (honesty core only). Verifies the package classifies outcomes, lists

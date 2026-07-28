@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Scoreboard — the falsifiable benchmark. "It's conscious" is not a metric; this is.
 
 Ground truth is computed, not asserted: the transitive closure of the seed

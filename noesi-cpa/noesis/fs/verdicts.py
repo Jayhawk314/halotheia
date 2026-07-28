@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """verdicts -- map a forensic financial screen into the canonical seam envelope.
 
 A forensic model is a **seam between two sources**: management's *as-reported*

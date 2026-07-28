@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Proposal-only adapters. Their outputs still require independent judgment."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """ACL-equivalent baseline and the honest ACL-vs-noesi head-to-head."""
 
 from datetime import date

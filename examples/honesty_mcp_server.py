@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Shim: the honesty MCP server now lives at `halotheia.honesty_server`.
 
 Kept so existing references still run. Prefer:

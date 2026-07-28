@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Optional uxok shell around the deterministic wiring laboratory.
 
 Importing Halotheia never imports uxok. This module requires Python 3.12 and

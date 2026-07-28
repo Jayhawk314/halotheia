@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """tools — the agent-facing audit operations, as pure JSON-returning functions.
 
 Each maps to a beat of the audit loop and shares state with the studio (the same

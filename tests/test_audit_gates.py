@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """No-network, no-noesi tests for the audit gate adapter and stance mapping."""
 
 from __future__ import annotations

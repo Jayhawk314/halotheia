@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The slip-on surface (P1): aletheia as an MCP server. GRAMMAR.md sections 4-6, 9.
 
 Two halves, deliberately separable:

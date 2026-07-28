@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """THE soul test. Do not delete. Do not weaken.
 
 On 2026-07-17, the frontier model working with James reviewed CHEM UI pages BY FILENAME,

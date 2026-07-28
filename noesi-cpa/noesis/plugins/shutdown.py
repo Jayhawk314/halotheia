@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """ShutdownHandler — graceful shutdown for the long-running host.
 
 Adapted from uxok's example_host. ``on_start`` installs OS signal handlers,

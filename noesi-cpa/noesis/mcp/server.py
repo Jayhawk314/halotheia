@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """server — expose the noesi-cpa audit engine as an MCP server.
 
 (The product is noesi-cpa; the Python package is still imported as ``noesis``.)

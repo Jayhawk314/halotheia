@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Tests for real GL/CSV ingestion: column detection, coverage/refusal, procedures."""
 
 from __future__ import annotations

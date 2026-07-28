@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Judge — the watcher: every proposal passes this gate or dies.
 
 Tiered verdicts use KOMPOSOS COG's vocabulary:

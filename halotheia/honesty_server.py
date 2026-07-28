@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The honesty layer as a runnable MCP server (stdio).
 
 Gives any LLM four tools: record what it actually accessed, then judge any claim

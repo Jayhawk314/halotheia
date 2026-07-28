@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """synthetic — a payment register with a known, injected set of leaks.
 
 Real AP data is confidential, so this generates a clean register and injects the

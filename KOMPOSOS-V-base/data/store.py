@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Minimal data store stubs.
 
 Placeholder so the rest of the repo imports cleanly. Real persistence can be

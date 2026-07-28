@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """studio — the operable audit control panel (a local app over the noesi engine).
 
 Unlike the static verdict ledger, this re-runs the **actual detectors** when you

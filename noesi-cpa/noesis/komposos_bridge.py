@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Optional adapter: back the workspace with a real KOMPOSOS-V ``Category``.
 
 KOMPOSOS-SILICON is not pip-installable; it expects its repo root on

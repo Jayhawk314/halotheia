@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """acl — a read-only reader for ACL project table layouts and fixed-width FIL data.
 
 ACL (now Galvanize/Diligent) stores a table as a fixed-width ``.fil`` data file

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The Claude Code hook: reads ground later edits; unread edits are denied.
 
 Pure-stdlib. Drives the hook's ``run`` with crafted PreToolUse/PostToolUse events

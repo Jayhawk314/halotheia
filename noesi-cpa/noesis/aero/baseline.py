@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """baseline — Thing B: what a *healthy* sensor should read right now.
 
 This is the one hard organ the result rests on. It fits a small standardized

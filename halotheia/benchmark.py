@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Held-out scenario harness for comparing wiring styles and objectives."""
 
 from __future__ import annotations

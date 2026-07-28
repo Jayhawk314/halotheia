@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Tests for the AP-recovery CLASH monitor: falsifiable result and honest checks."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Session coherence: contradictions across the session are caught (GRAMMAR.md section 8)."""
 
 import tempfile

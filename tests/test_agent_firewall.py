@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The epistemic firewall gates agent actions on their beliefs.
 
 Pure-stdlib (honesty core only) — no engine skips needed. Asserts the three

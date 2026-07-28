@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Observer — the attention organ: scans the workspace for structural gaps.
 
 Runs on a self-rescheduling hook (the uxok heartbeat pattern): every

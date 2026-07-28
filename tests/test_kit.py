@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The domain-verification kit: the factory and the shape skeletons."""
 
 from __future__ import annotations

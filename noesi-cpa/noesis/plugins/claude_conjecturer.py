@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Claude conjecturer — the LLM organ: one proposal source among several.
 
 Batches ``cognition.gap`` events and, on a self-rescheduling hook, asks Claude

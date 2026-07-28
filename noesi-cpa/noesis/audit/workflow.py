@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Human-in-the-loop audit workflow state and completion readiness.
 
 Detectors produce evidence; auditors assess risks, controls, scope limitations,

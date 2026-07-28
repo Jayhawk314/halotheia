@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Numeric reading types used by the synthetic scalar CLASH policy.
 
 A ``Reading`` is one source's numeric observation of one seam-thing. The policy never

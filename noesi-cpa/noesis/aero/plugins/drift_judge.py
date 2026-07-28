@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """drift_judge — the FIXED core: drift_tracker + judge + alerter, made durable.
 
 Domain-blind. It consumes ``aero.expectation`` z-gaps and applies the same

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """score — grade findings against locked ground truth, in counts and dollars.
 
 Precision/recall on the *findings* (did we flag the real leaks and only those),

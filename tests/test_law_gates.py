@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """No-network tests for the tiered citation gates and their stance mapping."""
 
 from __future__ import annotations

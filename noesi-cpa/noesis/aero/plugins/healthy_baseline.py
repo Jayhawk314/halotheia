@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """healthy_baseline — BLANK organ #2: Thing B, and the consistency check.
 
 Holds one ``HealthyBaseline`` per engine. While an engine is in its early

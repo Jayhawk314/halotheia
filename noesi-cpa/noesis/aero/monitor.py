@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """monitor — the FIXED core: consistency -> drift -> judge, per engine.
 
 This is the part that never learns what a jet engine is. It consumes ``(w, x)``

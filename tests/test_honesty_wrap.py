@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """The --wrap auto-record layer: honest by construction, not by cooperation.
 
 These test the recording logic directly (no mcp needed): a wrapped tool call

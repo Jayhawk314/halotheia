@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """panel — grade the Beneish screen across a set of labeled firm-years.
 
 Each ``Case`` is (name, label, current, prior). We compute the M-score, flag on

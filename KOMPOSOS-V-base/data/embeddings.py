@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Embeddings engine — a soft Yoneda prior over the category.
 
 Role in the system (read this before "improving" it)

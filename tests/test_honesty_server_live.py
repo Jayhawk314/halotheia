@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """End-to-end: drive the honesty server over the real MCP stdio protocol.
 
 Spawns the server as a subprocess and speaks actual JSON-RPC through the mcp

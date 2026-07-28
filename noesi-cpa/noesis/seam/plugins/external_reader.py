@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """BLANK organ: adapt a sibling repository's native checker to uxok events."""
 
 from __future__ import annotations

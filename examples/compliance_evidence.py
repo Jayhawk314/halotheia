@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Turn an agent's firewall ledger into an auditor-ready compliance package.
 
 Runs the customer-ops agent through the firewall, then renders the tamper-evident

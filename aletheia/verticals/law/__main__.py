@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """CLI: python -m verticals.law <brief.txt|brief.pdf> [--out PREFIX]
 
 Checks every citation in the document against CourtListener, judges each with the

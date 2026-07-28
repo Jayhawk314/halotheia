@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """A transparent, *fair* ACL/IDEA-equivalent AP script, for head-to-head honesty.
 
 We cannot run the proprietary ACL product, so this reimplements — in plain,

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """audit — run the AP-recovery checks on a real public payment register.
 
     python -m noesis.ap.audit --source ok_vendor --limit 50000

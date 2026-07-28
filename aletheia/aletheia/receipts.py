@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Receipts: the openable record behind every verdict. GRAMMAR.md section 9.
 
 Field list ported from KOMPOSOS-V-base/core/loop.py (FillResult) and the noesis memory

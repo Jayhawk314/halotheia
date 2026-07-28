@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Tests for the verdict-ledger UI generator.
 
 Collection always includes the Apollo reconstruction (no corpus needed); corpus

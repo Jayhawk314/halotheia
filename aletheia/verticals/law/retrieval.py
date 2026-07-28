@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """CourtListener retrieval client (Free Law Project). stdlib urllib only.
 
 Two tiers, matching what the API actually permits (verified 2026-07-17):

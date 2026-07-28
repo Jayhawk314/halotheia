@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """model — the vocabulary of a payment register and its exceptions.
 
 A ``Record`` is one paid invoice as it appears in the AP register — everything a

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Capability-typed gates for entity-clearance adjudication.
 
 Unlike :mod:`halotheia.audit_gates`, whose claim is "this is a reportable

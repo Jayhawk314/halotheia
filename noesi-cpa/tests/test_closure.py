@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Bank/GL closure: deterministic payment -> bank -> GL reconciliation."""
 
 from datetime import date

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """disposition — the auditor's judgment on each finding, and the Summary of
 Audit Differences (SAD) that aggregates it against materiality.
 

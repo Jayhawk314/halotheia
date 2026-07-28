@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Committed state is unreachable except via commit(); expiry works (GRAMMAR.md section 5)."""
 
 import tempfile

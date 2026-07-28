@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 James Ray Hawkins
+
 """Tiered adapters for citation-standing engines (e.g. aletheia's law vertical).
 
 These gates never import aletheia. Callables and plain-dict citation records
